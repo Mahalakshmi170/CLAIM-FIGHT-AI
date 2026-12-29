@@ -28,6 +28,7 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
   bool _isLoading = false;
   bool _submitted = false;
   String _submittedEmail = '';
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -40,8 +41,18 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
     setState(() => _isLoading = true);
 
     final email = _emailController.text.trim();
-    await ref.read(authRepositoryProvider).requestPasswordReset(email: email);
+    final result = await ref
+        .read(authRepositoryProvider)
+        .requestPasswordReset(email: email);
     if (!mounted) return;
+
+    if (!result.isSuccess) {
+      setState(() {
+        _isLoading = false;
+        _errorMessage = AppLocalizations.of(context).passwordResetUnavailable;
+      });
+      return;
+    }
 
     ref.read(pendingAuthEmailProvider.notifier).setEmail(email);
     setState(() {
@@ -156,6 +167,15 @@ class _ForgotPasswordScreenState extends ConsumerState<ForgotPasswordScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
+                    if (_errorMessage != null) ...[
+                      Text(
+                        _errorMessage!,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.error,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     Text(
                       l10n.forgotEmailLabel,
                       style: theme.textTheme.labelMedium?.copyWith(

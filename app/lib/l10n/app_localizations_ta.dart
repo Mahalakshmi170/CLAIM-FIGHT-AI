@@ -356,7 +356,19 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get loginErrorInvalidCredentials =>
-      'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது. மாதிரி விவரங்களைப் பயன்படுத்தவும் அல்லது புதிய கணக்கை உருவாக்கவும்.';
+      'மின்னஞ்சல் அல்லது கடவுச்சொல் தவறானது. விவரங்களைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get loginErrorConnection =>
+      'அங்கீகார சேவையகத்துடன் இணைக்க முடியவில்லை. இணைப்பைச் சரிபார்த்து மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get loginErrorServer =>
+      'அங்கீகார சேவையகம் கோரிக்கையை நிறைவேற்ற முடியவில்லை. பின்னர் மீண்டும் முயற்சிக்கவும்.';
+
+  @override
+  String get passwordResetUnavailable =>
+      'கடவுச்சொல் மீட்டமைப்பு தற்போது கிடைக்கவில்லை. உதவிக்கு ஆதரவைத் தொடர்புகொள்ளவும்.';
 
   @override
   String get registerTitle => 'உங்கள் Claim Fight AI கணக்கை உருவாக்கவும்';
@@ -454,7 +466,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get forgotSubtitle =>
-      'உங்கள் Claim Fight AI கணக்கின் மின்னஞ்சல் முகவரியை உள்ளிடவும். மாதிரி பயன்முறையில் கடவுச்சொல் மீட்டமைப்பு உருவகப்படுத்தப்படும்.';
+      'கடவுச்சொல் மீட்டமைப்பு தற்போது கிடைக்கவில்லை. மீட்டமைப்பு மின்னஞ்சல் அனுப்பப்படாது; உங்கள் கடவுச்சொல்லும் மாற்றப்படாது.';
 
   @override
   String get forgotEmailLabel => 'பதிவுசெய்யப்பட்ட மின்னஞ்சல்';
@@ -481,7 +493,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get resetSubtitle =>
-      'உங்கள் மருத்துவம் மற்றும் காப்பீட்டு ஆவணங்களைப் பாதுகாக்க வலுவான கடவுச்சொல்லை உருவாக்கவும்.';
+      'கடவுச்சொல் மீட்டமைப்பு தற்போது கிடைக்கவில்லை. உங்கள் கடவுச்சொல் மாற்றப்படாது.';
 
   @override
   String get resetNewPasswordLabel => 'புதிய கடவுச்சொல்';

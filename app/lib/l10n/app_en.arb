@@ -114,7 +114,10 @@
   "loginSecurityFooter": "Demo mode uses a mock authentication repository — Firebase Authentication connects in a later phase.",
   "loginDemoHint": "Demo credentials: arun.kumar@example.in / Claim@2026",
   "loginUseDemoButton": "Fill Demo Credentials",
-  "loginErrorInvalidCredentials": "Invalid email or password. Use the demo credentials or register a new account.",
+  "loginErrorInvalidCredentials": "Invalid email or password. Check your credentials and try again.",
+  "loginErrorConnection": "Could not connect to the authentication server. Check your connection and try again.",
+  "loginErrorServer": "The authentication server could not complete your request. Please try again later.",
+  "passwordResetUnavailable": "Password reset is currently unavailable. Please contact support for help.",
 
   "registerTitle": "Create your Claim Fight AI account",
   "registerSubtitle": "Organise your rejected claim documents, verify policy clauses, and prepare an appeal in English or Tamil.",
@@ -151,7 +154,7 @@
   "otpFooter": "Demo verification • Claim Fight AI",
 
   "forgotTitle": "Reset your password",
-  "forgotSubtitle": "Enter the email address registered with your Claim Fight AI account. We will simulate a password reset step in demo mode.",
+  "forgotSubtitle": "Password reset is currently unavailable. No reset email will be sent and your password will not be changed.",
   "forgotEmailLabel": "Registered email address",
   "forgotSubmit": "Send Reset Instructions",
   "forgotSuccessTitle": "Demo reset instructions ready",
@@ -165,7 +168,7 @@
   "forgotFooter": "Account recovery • Demo mode",
 
   "resetTitle": "Choose a new password",
-  "resetSubtitle": "Create a strong password to protect your uploaded health and insurance documents.",
+  "resetSubtitle": "Password reset is currently unavailable. Your password will not be changed.",
   "resetNewPasswordLabel": "New password",
   "resetNewPasswordHint": "Enter new password",
   "resetConfirmPasswordHint": "Re-enter new password",

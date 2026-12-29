@@ -52,7 +52,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     setState(() => _isLoading = true);
     final result = await ref.read(authRepositoryProvider).signIn(
-          email: _emailController.text,
+          email: _emailController.text.trim(),
           password: _passwordController.text,
           keepSignedIn: _keepSignedIn,
         );
@@ -61,7 +61,13 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
 
     if (!result.isSuccess) {
       setState(() {
-        _errorMessage = AppLocalizations.of(context).loginErrorInvalidCredentials;
+        final l10n = AppLocalizations.of(context);
+        _errorMessage = switch (result.errorCode) {
+          AuthErrorCode.invalidCredentials => l10n.loginErrorInvalidCredentials,
+          AuthErrorCode.backendConnectionFailure => l10n.loginErrorConnection,
+          AuthErrorCode.serverError => l10n.loginErrorServer,
+          _ => l10n.loginErrorServer,
+        };
       });
       return;
     }

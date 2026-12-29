@@ -60,6 +60,27 @@ def test_register_login_and_claim_isolation():
     assert login.status_code == 200
 
 
+def test_duplicate_registration_does_not_block_login():
+    email = "duplicate-login@example.in"
+    payload = {
+        "email": email,
+        "password": "Claim@2026",
+        "full_name": "Duplicate Login User",
+    }
+
+    register = client.post("/auth/register", json=payload)
+    assert register.status_code == 200
+
+    duplicate = client.post("/auth/register", json=payload)
+    assert duplicate.status_code == 409
+
+    login = client.post(
+        "/auth/login",
+        json={"email": email, "password": payload["password"]},
+    )
+    assert login.status_code == 200
+
+
 def test_document_upload_retrieve_and_cross_user_denial():
     first = client.post(
         "/auth/register",

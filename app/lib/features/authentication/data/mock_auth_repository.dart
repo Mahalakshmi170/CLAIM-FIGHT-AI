@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../domain/auth_models.dart';
@@ -81,8 +82,7 @@ class MockAuthRepository implements AuthRepository {
   @override
   Future<AuthResult> requestPasswordReset({required String email}) async {
     await Future<void>.delayed(const Duration(milliseconds: 350));
-    final key = email.trim().toLowerCase();
-    return AuthResult.success(email: key);
+    return const AuthResult.failure(AuthErrorCode.passwordResetUnavailable);
   }
 
   @override
@@ -91,20 +91,7 @@ class MockAuthRepository implements AuthRepository {
     required String newPassword,
   }) async {
     await Future<void>.delayed(const Duration(milliseconds: 350));
-    final key = email.trim().toLowerCase();
-    final existing = _users[key];
-    if (existing != null) {
-      _users[key] = existing.copyWith(password: newPassword);
-    } else {
-      _users[key] = MockAuthUser(
-        fullName: 'Demo Policyholder',
-        email: key,
-        phone: '+91 98401 23456',
-        password: newPassword,
-        isVerified: true,
-      );
-    }
-    return AuthResult.success(email: key);
+    return const AuthResult.failure(AuthErrorCode.passwordResetUnavailable);
   }
 }
 
@@ -126,10 +113,10 @@ class _ApiAuthRepositoryAdapter implements AuthRepository {
     required bool keepSignedIn,
   }) async {
     try {
-      await _repository.login(email: email, password: password);
-      return AuthResult.success(email: email);
-    } catch (_) {
-      return const AuthResult.failure(AuthErrorCode.invalidCredentials);
+      await _repository.login(email: email.trim(), password: password);
+      return AuthResult.success(email: email.trim());
+    } on DioException catch (error) {
+      return AuthResult.failure(authErrorFromDioException(error));
     }
   }
 
@@ -165,14 +152,33 @@ class _ApiAuthRepositoryAdapter implements AuthRepository {
 
   @override
   Future<AuthResult> requestPasswordReset({required String email}) async =>
-      AuthResult.success(email: email);
+      const AuthResult.failure(AuthErrorCode.passwordResetUnavailable);
 
   @override
   Future<AuthResult> resetPassword({
     required String email,
     required String newPassword,
-  }) async =>
-      AuthResult.success(email: email);
+  }) async => const AuthResult.failure(AuthErrorCode.passwordResetUnavailable);
+}
+
+AuthErrorCode authErrorFromDioException(DioException error) {
+  final statusCode = error.response?.statusCode;
+  if (statusCode == 401) return AuthErrorCode.invalidCredentials;
+  if (statusCode != null) return AuthErrorCode.serverError;
+
+  switch (error.type) {
+    case DioExceptionType.connectionError:
+    case DioExceptionType.connectionTimeout:
+    case DioExceptionType.sendTimeout:
+    case DioExceptionType.receiveTimeout:
+    case DioExceptionType.badCertificate:
+      return AuthErrorCode.backendConnectionFailure;
+    case DioExceptionType.badResponse:
+    case DioExceptionType.cancel:
+    case DioExceptionType.transformTimeout:
+    case DioExceptionType.unknown:
+      return AuthErrorCode.serverError;
+  }
 }
 
 /// Tracks the email currently moving through Registration -> OTP or Forgot -> Reset.

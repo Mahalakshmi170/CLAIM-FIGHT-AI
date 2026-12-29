@@ -4,6 +4,9 @@ enum AuthErrorCode {
   emailAlreadyExists,
   invalidOtp,
   userNotFound,
+  backendConnectionFailure,
+  serverError,
+  passwordResetUnavailable,
 }
 
 class AuthResult {

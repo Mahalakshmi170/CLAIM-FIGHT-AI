@@ -24,9 +24,11 @@ DOCUMENT_STORAGE = Path(os.getenv("DOCUMENT_STORAGE", BASE_DIR / "document_stora
 DOCUMENT_STORAGE.mkdir(parents=True, exist_ok=True)
 
 app = FastAPI(title="CLAIM FIGHT AI API", version="1.0")
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[origin.strip() for origin in ALLOWED_ORIGINS],
+    allow_origin_regex=r"^https?://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

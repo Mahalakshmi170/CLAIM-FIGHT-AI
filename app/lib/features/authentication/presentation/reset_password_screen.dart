@@ -29,6 +29,7 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
   bool _obscureConfirm = true;
   bool _isLoading = false;
   bool _updated = false;
+  String? _errorMessage;
 
   @override
   void dispose() {
@@ -42,11 +43,18 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
     setState(() => _isLoading = true);
 
     final email = ref.read(pendingAuthEmailProvider);
-    await ref.read(authRepositoryProvider).resetPassword(
-          email: email,
-          newPassword: _passwordController.text,
-        );
+    final result = await ref
+        .read(authRepositoryProvider)
+        .resetPassword(email: email, newPassword: _passwordController.text);
     if (!mounted) return;
+
+    if (!result.isSuccess) {
+      setState(() {
+        _isLoading = false;
+        _errorMessage = AppLocalizations.of(context).passwordResetUnavailable;
+      });
+      return;
+    }
 
     setState(() {
       _isLoading = false;
@@ -132,6 +140,15 @@ class _ResetPasswordScreenState extends ConsumerState<ResetPasswordScreen> {
                       ),
                     ),
                     const SizedBox(height: 20),
+                    if (_errorMessage != null) ...[
+                      Text(
+                        _errorMessage!,
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.error,
+                        ),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
                     Text(
                       l10n.resetNewPasswordLabel,
                       style: theme.textTheme.labelMedium?.copyWith(

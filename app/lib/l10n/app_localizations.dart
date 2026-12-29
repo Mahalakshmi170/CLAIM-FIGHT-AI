@@ -749,8 +749,26 @@ abstract class AppLocalizations {
   /// No description provided for @loginErrorInvalidCredentials.
   ///
   /// In en, this message translates to:
-  /// **'Invalid email or password. Use the demo credentials or register a new account.'**
+  /// **'Invalid email or password. Check your credentials and try again.'**
   String get loginErrorInvalidCredentials;
+
+  /// No description provided for @loginErrorConnection.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not connect to the authentication server. Check your connection and try again.'**
+  String get loginErrorConnection;
+
+  /// No description provided for @loginErrorServer.
+  ///
+  /// In en, this message translates to:
+  /// **'The authentication server could not complete your request. Please try again later.'**
+  String get loginErrorServer;
+
+  /// No description provided for @passwordResetUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Password reset is currently unavailable. Please contact support for help.'**
+  String get passwordResetUnavailable;
 
   /// No description provided for @registerTitle.
   ///
@@ -923,7 +941,7 @@ abstract class AppLocalizations {
   /// No description provided for @forgotSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Enter the email address registered with your Claim Fight AI account. We will simulate a password reset step in demo mode.'**
+  /// **'Password reset is currently unavailable. No reset email will be sent and your password will not be changed.'**
   String get forgotSubtitle;
 
   /// No description provided for @forgotEmailLabel.
@@ -971,7 +989,7 @@ abstract class AppLocalizations {
   /// No description provided for @resetSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Create a strong password to protect your uploaded health and insurance documents.'**
+  /// **'Password reset is currently unavailable. Your password will not be changed.'**
   String get resetSubtitle;
 
   /// No description provided for @resetNewPasswordLabel.

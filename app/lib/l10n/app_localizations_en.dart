@@ -352,7 +352,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginErrorInvalidCredentials =>
-      'Invalid email or password. Use the demo credentials or register a new account.';
+      'Invalid email or password. Check your credentials and try again.';
+
+  @override
+  String get loginErrorConnection =>
+      'Could not connect to the authentication server. Check your connection and try again.';
+
+  @override
+  String get loginErrorServer =>
+      'The authentication server could not complete your request. Please try again later.';
+
+  @override
+  String get passwordResetUnavailable =>
+      'Password reset is currently unavailable. Please contact support for help.';
 
   @override
   String get registerTitle => 'Create your Claim Fight AI account';
@@ -448,7 +460,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get forgotSubtitle =>
-      'Enter the email address registered with your Claim Fight AI account. We will simulate a password reset step in demo mode.';
+      'Password reset is currently unavailable. No reset email will be sent and your password will not be changed.';
 
   @override
   String get forgotEmailLabel => 'Registered email address';
@@ -475,7 +487,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get resetSubtitle =>
-      'Create a strong password to protect your uploaded health and insurance documents.';
+      'Password reset is currently unavailable. Your password will not be changed.';
 
   @override
   String get resetNewPasswordLabel => 'New password';
