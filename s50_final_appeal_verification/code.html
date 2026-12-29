@@ -1,0 +1,277 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S50 – Final Appeal Verification — Claim Fight AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17324D',
+        'secondary-blue': '#245B80',
+        'teal-accent': '#0D9488',
+        'mint': '#D9F3EC',
+        'on-mint': '#00201D',
+        'danger-accent': '#D94C4C',
+        'warning-accent': '#D99A32',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9F3EC',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#245B80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CBE6FF',
+        'light-on-tertiary-container': '#001E30',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#182B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#182B3A',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF1F8',
+        'light-surface-container-high': '#E2E8EF',
+        'light-on-surface-variant': '#4F606F',
+        'light-outline': '#657786',
+        'light-outline-variant': '#E2E8EF',
+        'light-success': '#19866C',
+        'light-on-success': '#060606',
+        'light-success-container': '#D9F3EC',
+        'light-on-success-container': '#002118',
+        'light-warning': '#D99A32',
+        'light-on-warning': '#291800',
+        'light-warning-container': '#FFEEDC',
+        'light-on-warning-container': '#624000',
+        'light-error': '#AF2D31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (App Shell) -->
+    <aside class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-light-primary text-light-on-primary flex-col justify-between border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-secondary-blue">
+          <div class="w-8 h-8 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">CLAIM FIGHT AI</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="#s09-dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#s13-claims" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">My Claims</span>
+          </a>
+          <a href="#s22-documents" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Document Center</span>
+          </a>
+          <a href="#s32-analysis" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="label-lg">AI Analysis</span>
+          </a>
+          <a href="#s40-appeals" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-blue text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg">Appeal Workspace</span>
+          </a>
+          <a href="#s52-tracking" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg">Appeal Tracker</span>
+          </a>
+          <a href="#s11-notifications" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Notifications</span>
+            </span>
+            <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#s58-account" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Account &amp; Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-secondary-blue flex items-center justify-between">
+        <span class="font-mono text-mono-md text-light-primary-container" data-design-text-token="mono-md">S50</span>
+        <a href="#s12-support" class="font-label text-label-sm text-light-primary-container hover:underline">Help &amp; FAQ</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 min-h-16 py-2 bg-light-surface border-b border-light-outline-variant px-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 sm:gap-4">
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <a href="#s49-results" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span class="hidden sm:inline">Review Results</span>
+          </a>
+          <span class="hidden sm:inline text-light-outline">/</span>
+          <h1 class="font-headline text-headline-sm text-light-on-surface truncate" data-design-text-token="headline-sm">Final Appeal Verification</h1>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#s47-editor" class="inline-flex items-center justify-center shrink-0 min-h-10 px-3 py-1.5 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Edit Draft</a>
+          <a href="#s51-export" class="inline-flex items-center justify-center shrink-0 min-h-10 px-3.5 py-1.5 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-secondary-blue">Finalize Appeal Packet</a>
+        </div>
+      </header>
+
+      <main class="flex-1 p-4 sm:p-6 max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <!-- Target Recipient Summary -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex flex-col gap-1">
+            <span class="font-label text-label-sm text-light-on-surface-variant">TARGET RECIPIENT</span>
+            <h2 class="font-headline text-title-md text-light-on-surface">Grievance Redressal Officer (GRO) — Apex Health Insurance Co. Ltd. (Demo Entity)</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Claim <span class="font-mono">CFA-2026-000123</span> • Policy <span class="font-mono">POL-DEMO-2026-8841</span> • ₹2,00,000</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm">DEMO DATA</span>
+        </section>
+
+        <!-- 5-Point Pre-Export Checklist -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md divide-y divide-light-outline-variant">
+          <div class="px-5 py-4 bg-light-surface-container-low flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-md text-light-on-surface">Pre-Export Verification Checklist</h2>
+            <span class="font-label text-label-sm text-light-secondary tabular-nums">4 / 5 Ready</span>
+          </div>
+
+          <label class="p-4 flex items-start gap-3 cursor-pointer hover:bg-light-surface-container-low">
+            <input type="checkbox" checked class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <div class="flex-1">
+              <p class="font-label text-label-lg text-light-on-surface">1. Policyholder &amp; Claim Identifiers Verified</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Arun Kumar • CFA-2026-000123 • Sunrise Multispeciality Hospital (10 Mar – 14 Mar 2026).</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">Verified</span>
+          </label>
+
+          <label class="p-4 flex items-start gap-3 cursor-pointer hover:bg-light-surface-container-low">
+            <input type="checkbox" checked class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <div class="flex-1">
+              <p class="font-label text-label-lg text-light-on-surface">2. Policy Clause Citation Verified</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Section 5.3.2 (Page 14) 15-day deficiency cure window accurately referenced.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">Verified</span>
+          </label>
+
+          <label class="p-4 flex items-start gap-3 cursor-pointer hover:bg-light-surface-container-low">
+            <input type="checkbox" checked class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <div class="flex-1">
+              <p class="font-label text-label-lg text-light-on-surface">3. Unsupported Statements Resolved</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">Draft v1.2 contains only evidence-backed statements from uploaded records.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">Verified</span>
+          </label>
+
+          <label class="p-4 flex items-start gap-3 cursor-pointer hover:bg-light-surface-container-low">
+            <input type="checkbox" class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <div class="flex-1">
+              <p class="font-label text-label-lg text-light-on-surface">4. Pending Attachment Acknowledged</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">I will attach the <strong>Signed Discharge Summary</strong> before emailing or submitting to the GRO.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container font-label text-label-sm shrink-0">Action Needed</span>
+          </label>
+
+          <label class="p-4 flex items-start gap-3 cursor-pointer hover:bg-light-surface-container-low">
+            <input type="checkbox" checked class="mt-1 rounded border-light-outline text-light-primary focus:ring-light-primary">
+            <div class="flex-1">
+              <p class="font-label text-label-lg text-light-on-surface">5. Assistive Use &amp; Non-Guarantee Acknowledged</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant">I understand Claim Fight AI provides appeal preparation assistance, not legal advice or approval guarantees.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container font-label text-label-sm shrink-0">Confirmed</span>
+          </label>
+        </section>
+
+        <!-- Bottom Action Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <a href="#s49-results" class="inline-flex items-center justify-center min-h-10 px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface font-label text-label-md hover:bg-light-surface-container-low">Back to Review Results</a>
+          <a href="#s51-export" class="inline-flex items-center justify-center min-h-10 px-5 py-2 rounded bg-light-primary text-light-on-primary font-label text-label-md hover:bg-secondary-blue">Confirm &amp; Prepare Export</a>
+        </div>
+      </main>
+    </div>
+
+  </div>
+
+
+</body></html>

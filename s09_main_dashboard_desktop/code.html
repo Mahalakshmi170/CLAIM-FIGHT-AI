@@ -1,0 +1,378 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S09 – Main Dashboard (Desktop) — Claim Fight AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17324D',
+        'secondary-blue': '#245B80',
+        'teal-accent': '#0D9488',
+        'mint': '#D9F3EC',
+        'on-mint': '#00201D',
+        'danger-accent': '#D94C4C',
+        'warning-accent': '#D99A32',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9F3EC',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#245B80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CBE6FF',
+        'light-on-tertiary-container': '#001E30',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#182B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#182B3A',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF1F8',
+        'light-surface-container-high': '#E2E8EF',
+        'light-on-surface-variant': '#4F606F',
+        'light-outline': '#657786',
+        'light-outline-variant': '#E2E8EF',
+        'light-success': '#19866C',
+        'light-on-success': '#060606',
+        'light-success-container': '#D9F3EC',
+        'light-on-success-container': '#002118',
+        'light-warning': '#D99A32',
+        'light-on-warning': '#291800',
+        'light-warning-container': '#FFEEDC',
+        'light-on-warning-container': '#624000',
+        'light-error': '#AF2D31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (App Shell) -->
+    <aside class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-light-primary text-light-on-primary flex-col justify-between border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-secondary-blue">
+          <div class="w-8 h-8 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">CLAIM FIGHT AI</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="#dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-blue text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#claims" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">My Claims</span>
+          </a>
+          <a href="#documents" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Document Center</span>
+          </a>
+          <a href="#analysis" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="label-lg">AI Analysis</span>
+          </a>
+          <a href="#appeals" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg">Appeal Workspace</span>
+          </a>
+          <a href="#tracking" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg">Appeal Tracker</span>
+          </a>
+          <a href="#notifications" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Notifications</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#account" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Account &amp; Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-secondary-blue flex flex-col gap-3">
+        <div class="rounded bg-secondary-blue p-3">
+          <p class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">Assistance Only</p>
+          <p class="font-body text-body-sm text-light-primary-container mt-1" data-design-text-token="body-sm">
+            Prepares evidence &amp; drafts. Does not issue approval decisions.
+          </p>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-md text-light-primary-container" data-design-text-token="mono-md">S09</span>
+          <a href="#support" class="font-label text-label-sm text-light-primary-container hover:underline">Help &amp; FAQ</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search Claim ID, hospital, or insurer..." aria-label="Search claims" class="w-full min-h-[40px] pl-10 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-tertiary focus:ring-2 focus:ring-light-tertiary-container focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Language toggle">
+            <button type="button" class="px-2.5 py-1 rounded-sm bg-light-surface text-light-primary font-label text-label-sm">EN</button>
+            <button type="button" lang="ta" class="px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-primary font-body text-label-sm">தமிழ்</button>
+          </div>
+
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger-accent"></span>
+          </button>
+
+          <a href="#profile" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded border border-light-outline-variant hover:bg-light-surface-container-low">
+            <div class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-sm">AK</div>
+            <span class="font-label text-label-md text-light-on-surface hidden sm:inline" data-design-text-token="label-md">Arun Kumar</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="flex-1 p-6 max-w-7xl w-full mx-auto flex flex-col gap-6">
+        <!-- Welcome & Quick Action -->
+        <section class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Welcome back, Arun</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">
+              Review your active claim preparation, missing documents, and upcoming follow-up reminders.
+            </p>
+          </div>
+          <a href="#new-claim" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-secondary-blue transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Create New Claim</span>
+          </a>
+        </section>
+
+        <!-- 4 Top Metric Cards -->
+        <section aria-label="Claim summary metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Active Claims</span>
+              <span class="material-symbols-outlined text-light-tertiary text-[20px]" aria-hidden="true">folder_open</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">2</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">1 rejected, 1 draft in review</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Requires Attention</span>
+              <span class="material-symbols-outlined text-warning-accent text-[20px]" aria-hidden="true">warning</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">1</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">2 missing evidence items flagged</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Document Completion</span>
+              <span class="material-symbols-outlined text-light-secondary text-[20px]" aria-hidden="true">task</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-on-surface tabular-nums" data-design-text-token="headline-lg">4 / 6</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Policy &amp; rejection letter verified</p>
+          </article>
+
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col justify-between gap-2 h-full">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant" data-design-text-token="label-md">Appeal Readiness</span>
+              <span class="material-symbols-outlined text-light-primary text-[20px]" aria-hidden="true">analytics</span>
+            </div>
+            <p class="font-headline text-headline-lg text-light-primary tabular-nums" data-design-text-token="headline-lg">64 / 100</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Preparation score only (not approval odds)</p>
+          </article>
+        </section>
+
+        <!-- Primary Claim + Reminders / Activity -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 8 cols: Claims Requiring Attention -->
+          <section class="lg:col-span-8 flex flex-col gap-4">
+            <div class="flex items-center justify-between">
+              <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Recent Claims</h2>
+              <a href="#claims" class="font-label text-label-md text-light-tertiary hover:underline">View all claims</a>
+            </div>
+
+            <!-- Claim Card: CFA-2026-000123 -->
+            <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+              <header class="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">CFA-2026-000123</span>
+                    <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-warning-container text-light-on-warning-container" data-design-text-token="label-sm">DEMO DATA</span>
+                  </div>
+                  <h3 class="font-title text-title-md text-light-on-surface mt-1" data-design-text-token="title-md">Sunrise Multispeciality Hospital</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Claimed: ₹2,00,000 • Rejected on 14 Mar 2026</p>
+                </div>
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-error-container text-light-on-error-container">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">error</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Rejected</span>
+                </span>
+              </header>
+
+              <div class="bg-light-surface-container-low border border-light-outline-variant rounded p-4 flex flex-col gap-2">
+                <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Rejection Reason: Incomplete medical documentation</p>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Missing evidence detected: Treating doctor&#39;s prescription and diagnostic report. Policy Clause 4.2.b retrieved from uploaded policy (Page 14).
+                </p>
+              </div>
+
+              <div class="flex flex-col gap-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Appeal Preparation Progress</span>
+                  <span class="font-label text-label-sm text-light-on-surface tabular-nums" data-design-text-token="label-sm">64 / 100 — More Evidence Needed</span>
+                </div>
+                <div class="w-full h-2 rounded-full bg-light-surface-container-high overflow-hidden">
+                  <div class="h-full w-[64%] rounded-full bg-light-secondary"></div>
+                </div>
+              </div>
+
+              <footer class="pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+                <a href="#upload-missing" class="font-label text-label-md text-light-secondary hover:underline">Upload Missing Evidence (2)</a>
+                <div class="flex items-center gap-3">
+                  <a href="#analysis" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">
+                    <span data-design-text-token="label-lg">View Analysis</span>
+                  </a>
+                  <a href="#claim-detail" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-secondary-blue font-label text-label-lg">
+                    <span data-design-text-token="label-lg">Open Claim</span>
+                  </a>
+                </div>
+              </footer>
+            </article>
+          </section>
+
+          <!-- Right 4 cols: Upcoming Reminders & Recent Activity -->
+          <aside class="lg:col-span-4 flex flex-col gap-6">
+            <section class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+              <div class="flex items-center justify-between">
+                <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Follow-up Reminders</h2>
+                <a href="#reminders" class="font-label text-label-sm text-light-tertiary hover:underline">Add</a>
+              </div>
+              <div class="p-3.5 rounded bg-light-warning-container border border-light-outline-variant flex flex-col gap-1">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-light-on-warning-container" data-design-text-token="label-md">Upload Diagnostic Report</span>
+                  <span class="font-mono text-mono-md text-light-on-warning-container tabular-nums" data-design-text-token="mono-md">30 Mar</span>
+                </div>
+                <p class="font-body text-body-sm text-light-on-warning-container" data-design-text-token="body-sm">
+                  User-selected reminder (not an official insurer deadline).
+                </p>
+              </div>
+            </section>
+
+            <section class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex flex-col gap-4">
+              <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Recent Activity</h2>
+              <ul class="flex flex-col gap-3">
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-light-secondary text-[18px] mt-0.5" aria-hidden="true">check_circle</span>
+                  <div>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Policy clauses retrieved (Page 14)</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 09:05 AM</p>
+                  </div>
+                </li>
+                <li class="flex items-start gap-3">
+                  <span class="material-symbols-outlined text-light-tertiary text-[18px] mt-0.5" aria-hidden="true">upload_file</span>
+                  <div>
+                    <p class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">Rejection letter OCR processed</p>
+                    <p class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yesterday, 06:40 PM</p>
+                  </div>
+                </li>
+              </ul>
+            </section>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

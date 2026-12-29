@@ -1,0 +1,258 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S21 – Claim Case History — Claim Fight AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17324D',
+        'secondary-blue': '#245B80',
+        'teal-accent': '#0D9488',
+        'mint': '#D9F3EC',
+        'on-mint': '#00201D',
+        'danger-accent': '#D94C4C',
+        'warning-accent': '#D99A32',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9F3EC',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#245B80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CBE6FF',
+        'light-on-tertiary-container': '#001E30',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#182B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#182B3A',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF1F8',
+        'light-surface-container-high': '#E2E8EF',
+        'light-on-surface-variant': '#4F606F',
+        'light-outline': '#657786',
+        'light-outline-variant': '#E2E8EF',
+        'light-success': '#19866C',
+        'light-on-success': '#060606',
+        'light-success-container': '#D9F3EC',
+        'light-on-success-container': '#002118',
+        'light-warning': '#D99A32',
+        'light-on-warning': '#291800',
+        'light-warning-container': '#FFEEDC',
+        'light-on-warning-container': '#624000',
+        'light-error': '#AF2D31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (App Shell) -->
+    <aside class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-light-primary text-light-on-primary flex-col justify-between border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-secondary-blue">
+          <div class="w-8 h-8 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">CLAIM FIGHT AI</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="#s09-dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#s13-claims" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-blue text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">My Claims</span>
+          </a>
+          <a href="#s22-documents" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Document Center</span>
+          </a>
+          <a href="#s32-analysis" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="label-lg">AI Analysis</span>
+          </a>
+          <a href="#s40-appeals" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg">Appeal Workspace</span>
+          </a>
+          <a href="#s52-tracking" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg">Appeal Tracker</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-secondary-blue flex items-center justify-between">
+        <span class="font-mono text-mono-md text-light-primary-container" data-design-text-token="mono-md">S21</span>
+        <a href="#s12-support" class="font-label text-label-sm text-light-primary-container hover:underline">Help &amp; FAQ</a>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <a href="#s20-detail" class="inline-flex items-center gap-1.5 font-label text-label-md text-light-on-surface-variant hover:text-light-primary">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Claim Overview</span>
+          </a>
+          <span class="text-light-outline">/</span>
+          <span class="font-headline text-title-md text-light-on-surface">Case History</span>
+        </div>
+        <span class="font-mono text-mono-md text-light-primary tabular-nums">CFA-2026-000123</span>
+      </header>
+
+      <main class="flex-1 p-6 max-w-4xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Audit &amp; Activity History</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Chronological record of document uploads, OCR runs, AI findings, and user confirmations.</p>
+          </div>
+          <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container">DEMO DATA</span>
+        </div>
+
+        <!-- Timeline Card -->
+        <section class="bg-light-surface border border-light-outline-variant rounded-md p-6">
+          <ol class="flex flex-col gap-6">
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-full bg-light-warning-container text-light-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">warning</span>
+              </div>
+              <div class="flex-1 pb-5 border-b border-light-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Missing evidence flagged (2 items)</h2>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">16 Mar 2026, 09:10 AM</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">AI Analysis • Identified Prescription and Diagnostic Report as requested in Rejection Letter but not yet uploaded.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-full bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">policy</span>
+              </div>
+              <div class="flex-1 pb-5 border-b border-light-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Policy Clause 4.2.b retrieved</h2>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">16 Mar 2026, 09:05 AM</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">RAG Engine • Matched Clause 4.2.b on PDF Page 14 of uploaded Apex Health Policy Schedule.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-full bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">document_scanner</span>
+              </div>
+              <div class="flex-1 pb-5 border-b border-light-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Rejection Letter OCR &amp; field extraction completed</h2>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 Mar 2026, 06:40 PM</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">OCR Pipeline • Extracted claim amount ₹2,00,000 and rejection date 14 Mar 2026.</p>
+              </div>
+            </li>
+
+            <li class="flex items-start gap-4">
+              <div class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+              </div>
+              <div class="flex-1">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Claim CFA-2026-000123 created</h2>
+                  <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums">15 Mar 2026, 06:22 PM</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant mt-1">Arun Kumar • Initialized demo claim for Sunrise Multispeciality Hospital.</p>
+              </div>
+            </li>
+          </ol>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

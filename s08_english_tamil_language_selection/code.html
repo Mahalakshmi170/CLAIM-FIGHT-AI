@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S08 – English/Tamil Language Selection — Claim Fight AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17324D',
+        'secondary-blue': '#245B80',
+        'teal-accent': '#0D9488',
+        'mint': '#D9F3EC',
+        'on-mint': '#00201D',
+        'danger-accent': '#D94C4C',
+        'warning-accent': '#D99A32',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9F3EC',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#245B80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CBE6FF',
+        'light-on-tertiary-container': '#001E30',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#182B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#182B3A',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF1F8',
+        'light-surface-container-high': '#E2E8EF',
+        'light-on-surface-variant': '#4F606F',
+        'light-outline': '#657786',
+        'light-outline-variant': '#E2E8EF',
+        'light-success': '#19866C',
+        'light-on-success': '#060606',
+        'light-success-container': '#D9F3EC',
+        'light-on-success-container': '#002118',
+        'light-warning': '#D99A32',
+        'light-on-warning': '#291800',
+        'light-warning-container': '#FFEEDC',
+        'light-on-warning-container': '#624000',
+        'light-error': '#AF2D31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Onboarding Header -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-5xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+          </div>
+          <span class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">CLAIM FIGHT AI</span>
+        </div>
+
+        <div class="flex items-center gap-4">
+          <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-primary-container text-light-on-primary-container tabular-nums" data-design-text-token="label-sm">Step 2 of 2</span>
+          <a href="#s09-dashboard" class="font-label text-label-md text-light-on-surface-variant hover:text-light-primary">Skip</a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Language Selection -->
+    <main class="flex-1 flex items-center justify-center px-6 py-12">
+      <div class="w-full max-w-3xl flex flex-col gap-8">
+        <div class="text-center flex flex-col items-center gap-2">
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Select your preferred language</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant max-w-prose" data-design-text-token="body-md">
+            Choose the language for navigation, rejection explanations, and generated appeal letters. You can switch anytime in Settings.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch" role="radiogroup" aria-label="Preferred language">
+          <!-- English Selected Card -->
+          <div role="radio" aria-checked="true" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border-2 border-light-primary rounded-md p-6 flex flex-col justify-between gap-4 cursor-pointer h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">English</span>
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">check</span>
+                  <span>Selected</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                Full interface, policy clause summaries, and formal appeal letters in clear English.
+              </p>
+            </div>
+            <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Sample Explanation</span>
+              <p class="font-body text-body-sm text-light-on-surface mt-1" data-design-text-token="body-sm">
+                &#34;Claim CFA-2026-000123 requires the treating doctor&#39;s prescription and diagnostic report.&#34;
+              </p>
+            </div>
+          </div>
+
+          <!-- Tamil Card -->
+          <div role="radio" aria-checked="false" tabindex="0" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant hover:border-light-tertiary rounded-md p-6 flex flex-col justify-between gap-4 cursor-pointer h-full">
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span lang="ta" class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">தமிழ் (Tamil)</span>
+                <span class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">Available</span>
+              </div>
+              <p lang="ta" class="font-body text-tamil-body text-light-on-surface-variant" data-design-text-token="tamil-body">
+                எளிய தமிழில் காப்பீட்டு நிராகரிப்பு விளக்கம், ஆவண சரிபார்ப்பு மற்றும் மேல்முறையீட்டு கடிதம்.
+              </p>
+            </div>
+            <div class="p-3.5 rounded bg-light-surface-container-low border border-light-outline-variant">
+              <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Tamil Preview</span>
+              <p lang="ta" class="font-body text-tamil-body text-light-on-surface mt-1" data-design-text-token="tamil-body">
+                &#34;கோரிக்கை CFA-2026-000123 க்கு மருத்துவர் பரிந்துரை மற்றும் பரிசோதனை அறிக்கை தேவை.&#34;
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <a href="#s07-onboarding" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span data-design-text-token="label-lg">Back</span>
+          </a>
+          <a href="#s09-dashboard" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-6 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-secondary-blue font-label text-label-lg">
+            <span data-design-text-token="label-lg">Save &amp; Open Dashboard</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-4">
+      <div class="max-w-5xl mx-auto px-6 flex items-center justify-between gap-4">
+        <span class="font-mono text-mono-md px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant" data-design-text-token="mono-md">S08</span>
+        <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+          Multilingual support • English &amp; தமிழ்
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

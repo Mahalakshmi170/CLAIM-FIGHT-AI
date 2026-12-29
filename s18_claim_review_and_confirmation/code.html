@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S18 – Claim Review and Confirmation — Claim Fight AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17324D',
+        'secondary-blue': '#245B80',
+        'teal-accent': '#0D9488',
+        'mint': '#D9F3EC',
+        'on-mint': '#00201D',
+        'danger-accent': '#D94C4C',
+        'warning-accent': '#D99A32',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9F3EC',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#245B80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CBE6FF',
+        'light-on-tertiary-container': '#001E30',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#182B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#182B3A',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF1F8',
+        'light-surface-container-high': '#E2E8EF',
+        'light-on-surface-variant': '#4F606F',
+        'light-outline': '#657786',
+        'light-outline-variant': '#E2E8EF',
+        'light-success': '#19866C',
+        'light-on-success': '#060606',
+        'light-success-container': '#D9F3EC',
+        'light-on-success-container': '#002118',
+        'light-warning': '#D99A32',
+        'light-on-warning': '#291800',
+        'light-warning-container': '#FFEEDC',
+        'light-on-warning-container': '#624000',
+        'light-error': '#AF2D31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Task Flow Header -->
+    <header class="bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#s17-rejection-info" class="inline-flex items-center gap-2 font-label text-label-md text-light-on-surface-variant hover:text-light-primary">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">arrow_back</span>
+          <span>Back to Rejection Info</span>
+        </a>
+        <span class="font-mono text-mono-md px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant">S18</span>
+      </div>
+    </header>
+
+    <main class="flex-1 px-6 py-8">
+      <div class="max-w-3xl mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Review &amp; Confirm Claim Details</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Verify every detail below before creating your claim workspace.</p>
+          </div>
+          <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container">DEMO DATA</span>
+        </div>
+
+        <!-- Summary Cards -->
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <header class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1. Hospital &amp; Treatment Details</h2>
+            <a href="#s15-claim-info" class="font-label text-label-md text-light-tertiary hover:underline">Edit</a>
+          </header>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Hospital Name</dt>
+              <dd class="font-body text-body-md text-light-on-surface mt-0.5">Sunrise Multispeciality Hospital</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Patient Relationship</dt>
+              <dd class="font-body text-body-md text-light-on-surface mt-0.5">Self (Arun Kumar)</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Treatment Dates</dt>
+              <dd class="font-body text-body-md text-light-on-surface tabular-nums mt-0.5">02 Mar 2026 – 06 Mar 2026</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Total Claimed Amount</dt>
+              <dd class="font-title text-title-md text-light-on-surface tabular-nums mt-0.5">₹2,00,000</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <header class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2. Insurance Policy Details</h2>
+            <a href="#s16-policy-info" class="font-label text-label-md text-light-tertiary hover:underline">Edit</a>
+          </header>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Insurer Name</dt>
+              <dd class="font-body text-body-md text-light-on-surface mt-0.5">Apex Health Insurance Co. Ltd. (Demo)</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Policy Number</dt>
+              <dd class="font-mono text-mono-md text-light-primary mt-0.5">POL-DEMO-2026-8841</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Policy Type</dt>
+              <dd class="font-body text-body-md text-light-on-surface mt-0.5">Family Floater</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Sum Insured</dt>
+              <dd class="font-body text-body-md text-light-on-surface tabular-nums mt-0.5">₹5,00,000</dd>
+            </div>
+          </dl>
+        </article>
+
+        <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-4">
+          <header class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+            <h2 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3. Rejection Summary</h2>
+            <a href="#s17-rejection-info" class="font-label text-label-md text-light-tertiary hover:underline">Edit</a>
+          </header>
+          <dl class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Rejection Date</dt>
+              <dd class="font-body text-body-md text-light-on-surface tabular-nums mt-0.5">14 Mar 2026</dd>
+            </div>
+            <div>
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Rejected Amount</dt>
+              <dd class="font-title text-title-md text-light-error tabular-nums mt-0.5">₹2,00,000</dd>
+            </div>
+            <div class="sm:col-span-2">
+              <dt class="font-label text-label-sm text-light-on-surface-variant">Stated Reason</dt>
+              <dd class="font-body text-body-md text-light-on-surface mt-0.5">Incomplete medical documentation — treating doctor&#39;s prescription and diagnostic reports not enclosed.</dd>
+            </div>
+          </dl>
+        </article>
+
+        <div class="p-4 rounded bg-light-surface border border-light-outline-variant flex items-center gap-3">
+          <input id="confirm-details" type="checkbox" checked class="w-4 h-4 rounded-sm border-light-outline-variant text-light-primary focus:ring-light-tertiary">
+          <label for="confirm-details" class="font-body text-body-md text-light-on-surface cursor-pointer">I confirm these details match my available documents and understand I can update them after uploading.</label>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <a href="#s17-rejection-info" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 min-h-[44px] px-5 py-2.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface font-label text-label-lg hover:bg-light-surface-container-low">
+            <span data-design-text-token="label-lg">Back</span>
+          </a>
+          <a href="#s19-success" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center shrink-0 gap-2 min-h-[44px] px-6 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg hover:bg-secondary-blue">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+            <span data-design-text-token="label-lg">Create Claim Record</span>
+          </a>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+
+</body></html>

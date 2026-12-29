@@ -1,0 +1,321 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S10 – User Profile Overview — Claim Fight AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17324D',
+        'secondary-blue': '#245B80',
+        'teal-accent': '#0D9488',
+        'mint': '#D9F3EC',
+        'on-mint': '#00201D',
+        'danger-accent': '#D94C4C',
+        'warning-accent': '#D99A32',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9F3EC',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#245B80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CBE6FF',
+        'light-on-tertiary-container': '#001E30',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#182B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#182B3A',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF1F8',
+        'light-surface-container-high': '#E2E8EF',
+        'light-on-surface-variant': '#4F606F',
+        'light-outline': '#657786',
+        'light-outline-variant': '#E2E8EF',
+        'light-success': '#19866C',
+        'light-on-success': '#060606',
+        'light-success-container': '#D9F3EC',
+        'light-on-success-container': '#002118',
+        'light-warning': '#D99A32',
+        'light-on-warning': '#291800',
+        'light-warning-container': '#FFEEDC',
+        'light-on-warning-container': '#624000',
+        'light-error': '#AF2D31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Persistent Left Sidebar (App Shell) -->
+    <aside class="hidden lg:flex w-[260px] shrink-0 min-h-[1024px] bg-light-primary text-light-on-primary flex-col justify-between border-r border-light-outline-variant" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col">
+        <div class="h-16 px-5 flex items-center gap-3 border-b border-secondary-blue">
+          <div class="w-8 h-8 rounded bg-light-secondary text-light-on-secondary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shield</span>
+          </div>
+          <span class="font-headline text-title-md text-light-on-primary" data-design-text-token="title-md">CLAIM FIGHT AI</span>
+        </div>
+
+        <nav aria-label="Main navigation" class="p-3 flex flex-col gap-1">
+          <a href="#s09-dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg">Dashboard</span>
+          </a>
+          <a href="#s13-claims" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-lg">My Claims</span>
+          </a>
+          <a href="#s22-documents" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">description</span>
+            <span data-design-text-token="label-lg">Document Center</span>
+          </a>
+          <a href="#s32-analysis" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">troubleshoot</span>
+            <span data-design-text-token="label-lg">AI Analysis</span>
+          </a>
+          <a href="#s40-appeals" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">edit_document</span>
+            <span data-design-text-token="label-lg">Appeal Workspace</span>
+          </a>
+          <a href="#s52-tracking" class="flex items-center gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">timeline</span>
+            <span data-design-text-token="label-lg">Appeal Tracker</span>
+          </a>
+          <a href="#s11-notifications" class="flex items-center justify-between gap-3 px-3 py-2.5 rounded text-light-primary-container hover:bg-secondary-blue transition-colors duration-state-change font-label text-label-lg">
+            <span class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+              <span data-design-text-token="label-lg">Notifications</span>
+            </span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-secondary text-light-on-secondary text-label-sm tabular-nums">3</span>
+          </a>
+          <a href="#s58-account" class="flex items-center gap-3 px-3 py-2.5 rounded bg-secondary-blue text-light-on-primary font-label text-label-lg">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg">Account &amp; Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="p-4 border-t border-secondary-blue flex flex-col gap-3">
+        <div class="rounded bg-secondary-blue p-3">
+          <p class="font-label text-label-sm text-light-primary-container" data-design-text-token="label-sm">Assistance Only</p>
+          <p class="font-body text-body-sm text-light-primary-container mt-1" data-design-text-token="body-sm">
+            Prepares evidence &amp; drafts. Does not issue approval decisions.
+          </p>
+        </div>
+        <div class="flex items-center justify-between">
+          <span class="font-mono text-mono-md text-light-primary-container" data-design-text-token="mono-md">S10</span>
+          <a href="#s12-support" class="font-label text-label-sm text-light-primary-container hover:underline">Help &amp; FAQ</a>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+      <!-- Top Bar -->
+      <header class="sticky top-0 z-20 h-16 bg-light-surface border-b border-light-outline-variant px-6 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-3 flex-1 max-w-md">
+          <div class="relative flex items-center w-full">
+            <span class="material-symbols-outlined text-[18px] text-light-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="search" placeholder="Search Claim ID, hospital, or insurer..." aria-label="Search claims" class="w-full min-h-[40px] pl-10 pr-3.5 py-2 rounded border border-light-outline-variant bg-light-surface-container-low text-light-on-surface placeholder:text-light-outline font-body text-body-md focus:border-light-tertiary focus:ring-2 focus:ring-light-tertiary-container focus:outline-none">
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Language toggle">
+            <button type="button" class="px-2.5 py-1 rounded-sm bg-light-surface text-light-primary font-label text-label-sm">EN</button>
+            <button type="button" lang="ta" class="px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-primary font-body text-label-sm">தமிழ்</button>
+          </div>
+          <a href="#s11-notifications" aria-label="Notifications (3 unread)" class="relative inline-flex items-center justify-center w-10 h-10 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+            <span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-danger-accent"></span>
+          </a>
+          <a href="#s10-profile" class="flex items-center gap-2.5 pl-2 pr-3 py-1.5 rounded border border-light-primary bg-light-surface-container-low">
+            <div class="w-7 h-7 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-label text-label-sm">AK</div>
+            <span class="font-label text-label-md text-light-on-surface hidden sm:inline" data-design-text-token="label-md">Arun Kumar</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Profile Overview Workspace -->
+      <main class="flex-1 p-6 max-w-5xl w-full mx-auto flex flex-col gap-6">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">User Profile Overview</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Manage your identity details, language preference, and account security.</p>
+          </div>
+          <a href="#s58-edit-profile" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 gap-2 min-h-[44px] px-4 py-2 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">edit</span>
+            <span data-design-text-token="label-lg">Edit Profile</span>
+          </a>
+        </div>
+
+        <!-- Identity Card -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center font-headline text-headline-md shrink-0">AK</div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h2 class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Arun Kumar</h2>
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-light-success-container text-light-on-success-container">
+                  <span class="material-symbols-outlined text-[14px]" aria-hidden="true">verified</span>
+                  <span class="font-label text-label-sm" data-design-text-token="label-sm">Verified Account</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">arun.kumar@example.in • +91 98765 43210</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Chennai, Tamil Nadu • Preferred Language: English &amp; தமிழ்</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="font-label text-label-sm px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface tabular-nums" data-design-text-token="label-sm">2 Active Claims</span>
+          </div>
+        </article>
+
+        <!-- Quick Account Navigation Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <a href="#s59-account-settings" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-4 hover:border-light-tertiary transition-colors duration-state-change">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">manage_accounts</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Account Settings</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Update contact details, default policyholder info, and session controls.</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="#s60-language" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-4 hover:border-light-tertiary transition-colors duration-state-change">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">translate</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Language &amp; Accessibility</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Switch between English and தமிழ் for UI and AI appeal explanations.</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="#s61-privacy" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-4 hover:border-light-tertiary transition-colors duration-state-change">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">security</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Privacy &amp; Security</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">DPDP data retention controls, active sessions, and account deletion.</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+
+          <a href="#s62-notifications" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-light-surface border border-light-outline-variant rounded-md p-5 flex items-start justify-between gap-4 hover:border-light-tertiary transition-colors duration-state-change">
+            <div class="flex items-start gap-3">
+              <div class="w-10 h-10 rounded bg-light-warning-container text-light-on-warning-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications_active</span>
+              </div>
+              <div>
+                <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">Notification Preferences</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Manage push alerts for OCR completion and follow-up reminders.</p>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant" aria-hidden="true">chevron_right</span>
+          </a>
+        </div>
+
+        <div class="pt-4 border-t border-light-outline-variant flex items-center justify-between">
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Signed in as arun.kumar@example.in</p>
+          <button type="button" data-component-id="button-destructive" data-component-type="button" data-component-variant="destructive" class="inline-flex items-center justify-center shrink-0 gap-2 min-h-[40px] px-4 py-2 rounded bg-light-error text-light-on-error hover:opacity-95 font-label text-label-lg">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-lg">Sign Out</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  </div>
+
+
+</body></html>

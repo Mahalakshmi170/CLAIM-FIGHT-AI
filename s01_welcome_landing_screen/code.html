@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S01 – Welcome / Landing Screen — Claim Fight AI</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary-navy': '#17324D',
+        'secondary-blue': '#245B80',
+        'teal-accent': '#0D9488',
+        'mint': '#D9F3EC',
+        'on-mint': '#00201D',
+        'danger-accent': '#D94C4C',
+        'warning-accent': '#D99A32',
+        'light-primary': '#17324D',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D1E4FF',
+        'light-on-primary-container': '#001D36',
+        'light-secondary': '#006A61',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D9F3EC',
+        'light-on-secondary-container': '#00201D',
+        'light-tertiary': '#245B80',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CBE6FF',
+        'light-on-tertiary-container': '#001E30',
+        'light-background': '#F6F8FA',
+        'light-on-background': '#182B3A',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#182B3A',
+        'light-surface-container-low': '#F6F8FA',
+        'light-surface-container': '#EEF1F8',
+        'light-surface-container-high': '#E2E8EF',
+        'light-on-surface-variant': '#4F606F',
+        'light-outline': '#657786',
+        'light-outline-variant': '#E2E8EF',
+        'light-success': '#19866C',
+        'light-on-success': '#060606',
+        'light-success-container': '#D9F3EC',
+        'light-on-success-container': '#002118',
+        'light-warning': '#D99A32',
+        'light-on-warning': '#291800',
+        'light-warning-container': '#FFEEDC',
+        'light-on-warning-container': '#624000',
+        'light-error': '#AF2D31',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFEDEB',
+        'light-on-error-container': '#68000D',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Inter"', 'sans-serif'],
+        'headline': ['"Inter"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'tamil-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Site Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-tertiary rounded">
+          <div class="w-9 h-9 rounded bg-light-primary text-light-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shield</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-primary leading-none" data-design-text-token="title-md">CLAIM FIGHT AI</span>
+            <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Health Claim Intelligence</span>
+          </div>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-8">
+          <a href="#how-it-works" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">How It Works</a>
+          <a href="#trust" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Privacy &amp; Trust</a>
+          <a href="#demo-case" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">Sample Case</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <div class="inline-flex items-center rounded border border-light-outline-variant bg-light-surface-container-low p-0.5" role="group" aria-label="Language selector">
+            <button type="button" class="px-2.5 py-1 rounded-sm bg-light-surface text-light-primary font-label text-label-sm shadow-sm">EN</button>
+            <button type="button" lang="ta" class="px-2.5 py-1 rounded-sm text-light-on-surface-variant hover:text-light-primary font-body text-label-sm">தமிழ்</button>
+          </div>
+          <a href="#login" class="hidden sm:inline-flex items-center justify-center min-h-[40px] px-4 py-2 rounded border border-light-outline-variant bg-light-surface text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Sign In</span>
+          </a>
+          <a href="#register" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center shrink-0 min-h-[40px] px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-secondary-blue font-label text-label-lg transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section -->
+      <section class="bg-light-surface border-b border-light-outline-variant py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <div class="lg:col-span-7 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified_user</span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Built for Indian Policyholders • English &amp; தமிழ்</span>
+            </div>
+
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">
+              Don&#39;t Accept Rejection. Understand Your Rights.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Upload your health insurance policy and rejection letter to verify exact policy clauses, spot missing medical evidence, check preparation readiness, and draft a structured appeal—without guesswork.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-4 pt-2">
+              <a href="#register" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center shrink-0 gap-2 min-h-[48px] px-6 py-3 rounded bg-light-primary text-light-on-primary hover:bg-secondary-blue focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-tertiary transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">upload_file</span>
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Analyse Rejected Claim</span>
+              </a>
+              <a href="#demo-case" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center shrink-0 gap-2 min-h-[48px] px-6 py-3 rounded bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">View Demo Case</span>
+              </a>
+            </div>
+
+            <!-- Trust Indicators -->
+            <div id="trust" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-light-outline-variant">
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-light-secondary text-[20px] mt-0.5" aria-hidden="true">menu_book</span>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Page-Level Citations</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Every clause links to your uploaded PDF page.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-light-secondary text-[20px] mt-0.5" aria-hidden="true">lock</span>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">DPDP-Aligned Privacy</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Private encrypted storage for your records.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-2.5">
+                <span class="material-symbols-outlined text-light-secondary text-[20px] mt-0.5" aria-hidden="true">fact_check</span>
+                <div>
+                  <p class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Honest Assistance</p>
+                  <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">No fabricated clauses or approval guarantees.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sample Claim-to-Appeal Visual Card -->
+          <div id="demo-case" class="lg:col-span-5">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+              <header class="flex items-center justify-between gap-2 pb-4 border-b border-light-outline-variant">
+                <div>
+                  <span class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">CFA-2026-000123</span>
+                  <h2 class="font-title text-title-md text-light-on-surface mt-0.5" data-design-text-token="title-md">Sunrise Multispeciality Hospital</h2>
+                </div>
+                <span class="font-label text-label-sm px-2.5 py-1 rounded-full bg-light-warning-container text-light-on-warning-container" data-design-text-token="label-sm">DEMO DATA</span>
+              </header>
+
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-light-surface border border-light-outline-variant rounded p-3.5">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Claimed Amount</span>
+                  <p class="font-headline text-headline-sm text-light-on-surface tabular-nums mt-1" data-design-text-token="headline-sm">₹2,00,000</p>
+                </div>
+                <div class="bg-light-surface border border-light-outline-variant rounded p-3.5">
+                  <span class="font-label text-label-sm text-light-on-surface-variant" data-design-text-token="label-sm">Readiness Score</span>
+                  <p class="font-headline text-headline-sm text-light-primary tabular-nums mt-1" data-design-text-token="headline-sm">64 / 100</p>
+                </div>
+              </div>
+
+              <div class="bg-light-surface border border-light-outline-variant rounded p-4 flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Detected Rejection Reason</span>
+                  <span class="font-label text-label-sm px-2 py-0.5 rounded-full bg-light-error-container text-light-on-error-container" data-design-text-token="label-sm">Rejected</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+                  Incomplete medical documentation: Prescription and diagnostic report not yet matched.
+                </p>
+              </div>
+
+              <div class="bg-light-secondary-container rounded p-4 flex items-start gap-3">
+                <span class="material-symbols-outlined text-light-on-secondary-container text-[20px] shrink-0 mt-0.5" aria-hidden="true">policy</span>
+                <div>
+                  <p class="font-label text-label-md text-light-on-secondary-container" data-design-text-token="label-md">Policy Clause 4.2.b (PDF Page 14)</p>
+                  <p class="font-body text-body-sm text-light-on-secondary-container mt-0.5" data-design-text-token="body-sm">Requires treating doctor&#39;s prescription and investigation reports for inpatient claim settlement.</p>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Claim-to-Appeal 4-Step Journey -->
+      <section id="how-it-works" class="py-16">
+        <div class="max-w-7xl mx-auto px-6 flex flex-col gap-8">
+          <div class="max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">From Rejection Letter to Organised Appeal</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant mt-2" data-design-text-token="body-md">
+              A structured, transparent workflow designed to help you gather the right evidence and communicate clearly with your insurer.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <div class="w-10 h-10 rounded bg-light-primary-container text-light-on-primary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">upload_file</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">1. Upload Documents</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Add your policy PDF, rejection letter, hospital bill, and medical records securely.</p>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <div class="w-10 h-10 rounded bg-light-secondary-container text-light-on-secondary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">troubleshoot</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">2. Verify Policy Clauses</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">AI extracts rejection reasons and retrieves exact policy clauses with page numbers.</p>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <div class="w-10 h-10 rounded bg-light-tertiary-container text-light-on-tertiary-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">checklist</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">3. Check Readiness</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">See missing evidence, financial breakdowns, and a 100-point preparation scorecard.</p>
+            </article>
+
+            <article class="bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-3 h-full">
+              <div class="w-10 h-10 rounded bg-light-success-container text-light-on-success-container flex items-center justify-center">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">edit_document</span>
+              </div>
+              <h3 class="font-title text-title-md text-light-on-surface" data-design-text-token="title-md">4. Draft &amp; Track Appeal</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Generate an evidence-backed letter in English or Tamil, review it, and track follow-ups.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Mandatory Assistance Disclaimer -->
+    <footer class="bg-light-surface border-t border-light-outline-variant py-6">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+          <span class="font-mono text-mono-md px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant" data-design-text-token="mono-md">S01</span>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">
+            Claim Fight AI provides document analysis and appeal preparation assistance only. It is not an insurer, law firm, or medical authority.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 shrink-0">
+          <a href="#privacy" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Privacy Policy</a>
+          <a href="#terms" class="font-label text-label-sm text-light-on-surface-variant hover:text-light-primary">Terms</a>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>
