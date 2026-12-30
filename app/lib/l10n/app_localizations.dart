@@ -857,7 +857,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerErrorEmailExists.
   ///
   /// In en, this message translates to:
-  /// **'An account with this email already exists in this demo session.'**
+  /// **'An account with this email already exists.'**
   String get registerErrorEmailExists;
 
   /// No description provided for @otpTitle.

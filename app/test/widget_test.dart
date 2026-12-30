@@ -1,44 +1,67 @@
 import 'package:claim_fight_ai/app.dart';
+import 'package:claim_fight_ai/core/router/app_router.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  testWidgets('S01 Welcome renders canonical demo claim and switches EN <-> TA',
-      (tester) async {
-    tester.view.physicalSize = const Size(1280, 1024);
-    tester.view.devicePixelRatio = 1.0;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-
+  testWidgets('unauthenticated users are redirected from private routes', (
+    tester,
+  ) async {
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
     await tester.pumpWidget(
-      const ProviderScope(child: ClaimFightAiApp()),
+      UncontrolledProviderScope(
+        container: container,
+        child: const ClaimFightAiApp(),
+      ),
     );
     await tester.pumpAndSettle();
 
-    expect(find.text('CFA-2026-000123'), findsOneWidget);
-    expect(find.text('₹2,00,000'), findsOneWidget);
-    expect(find.text('68 / 100'), findsOneWidget);
-    expect(find.text('DEMO DATA'), findsOneWidget);
-    expect(find.textContaining('Section 5.3.2'), findsWidgets);
-
-    // Switch live to Tamil
-    await tester.tap(find.text('தமிழ்'));
+    final router = container.read(appRouterProvider);
+    router.go('/claims');
     await tester.pumpAndSettle();
-    expect(find.text('மாதிரி தரவு'), findsOneWidget);
-    expect(find.textContaining('நிராகரிப்பை ஏற்காதீர்கள்'), findsOneWidget);
+
+    expect(router.routerDelegate.currentConfiguration.uri.path, '/login');
   });
 
-  testWidgets('S01 View Demo Case opens S09 Dashboard on Desktop & Mobile',
-      (tester) async {
+  testWidgets(
+    'S01 Welcome renders canonical demo claim and switches EN <-> TA',
+    (tester) async {
+      tester.view.physicalSize = const Size(1280, 1024);
+      tester.view.devicePixelRatio = 1.0;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
+      await tester.pumpWidget(const ProviderScope(child: ClaimFightAiApp()));
+      await tester.pumpAndSettle();
+
+      expect(find.text('CFA-2026-000123'), findsOneWidget);
+      expect(find.text('₹2,00,000'), findsOneWidget);
+      expect(
+        find.text('No calculated score in the demo preview'),
+        findsOneWidget,
+      );
+      expect(find.text('DEMO DATA'), findsOneWidget);
+      expect(find.textContaining('Section 5.3.2'), findsWidgets);
+
+      // Switch live to Tamil
+      await tester.tap(find.text('தமிழ்'));
+      await tester.pumpAndSettle();
+      expect(find.text('மாதிரி தரவு'), findsOneWidget);
+      expect(find.textContaining('நிராகரிப்பை ஏற்காதீர்கள்'), findsOneWidget);
+    },
+  );
+
+  testWidgets('S01 View Demo Case opens S09 Dashboard on Desktop & Mobile', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1280, 1024);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(
-      const ProviderScope(child: ClaimFightAiApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: ClaimFightAiApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('View Demo Case'));
@@ -47,7 +70,10 @@ void main() {
     expect(find.text('CFA-2026-000123'), findsWidgets);
     expect(find.text('CFA-2026-000124'), findsOneWidget);
     expect(find.textContaining('14 Mar 2026'), findsOneWidget);
-    expect(find.textContaining('68 / 100'), findsWidgets);
+    expect(
+      find.text('Demo data — readiness is not calculated from real documents.'),
+      findsOneWidget,
+    );
 
     // Switch to mobile viewport (390x844) and confirm adaptive bottom nav
     tester.view.physicalSize = const Size(390, 844);
@@ -56,16 +82,15 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('S10-S13 routes open and claim search filters the list',
-      (tester) async {
+  testWidgets('S10-S13 routes open and claim search filters the list', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1280, 1024);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(
-      const ProviderScope(child: ClaimFightAiApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: ClaimFightAiApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('View Demo Case'));
@@ -76,26 +101,45 @@ void main() {
     expect(find.text('CFA-2026-000123'), findsOneWidget);
     expect(find.text('CFA-2026-000124'), findsOneWidget);
 
-    await tester.enterText(
-      find.byType(TextField).first,
-      'CFA-2026-000124',
-    );
+    await tester.enterText(find.byType(TextField).first, 'CFA-2026-000124');
     await tester.pumpAndSettle();
 
     expect(find.text('CFA-2026-000123'), findsNothing);
-    expect(find.text('CFA-2026-000124'), findsOneWidget);
+    expect(find.text('CFA-2026-000124'), findsNWidgets(2));
   });
 
-  testWidgets('S14-S20 claim wizard routes, creates a draft and opens detail',
-      (tester) async {
+  testWidgets('global search retains text while opening filtered claims', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(1280, 1024);
     tester.view.devicePixelRatio = 1.0;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    await tester.pumpWidget(
-      const ProviderScope(child: ClaimFightAiApp()),
-    );
+    await tester.pumpWidget(const ProviderScope(child: ClaimFightAiApp()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('View Demo Case'));
+    await tester.pumpAndSettle();
+
+    final globalSearch = find.byKey(const ValueKey('global-claim-search'));
+    await tester.enterText(globalSearch, 'CFA-2026-000124');
+    await tester.pumpAndSettle();
+
+    final searchField = tester.widget<TextField>(globalSearch);
+    expect(searchField.controller?.text, 'CFA-2026-000124');
+    expect(find.text('CFA-2026-000123'), findsNothing);
+    expect(find.text('CFA-2026-000124'), findsNWidgets(2));
+  });
+
+  testWidgets('S14-S20 claim wizard routes, creates a draft and opens detail', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 1024);
+    tester.view.devicePixelRatio = 1.0;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(const ProviderScope(child: ClaimFightAiApp()));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('View Demo Case'));
@@ -103,7 +147,10 @@ void main() {
     await tester.tap(find.text('Create New Claim'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('Prepare a new claim appeal workspace'), findsOneWidget);
+    expect(
+      find.textContaining('Prepare a new claim appeal workspace'),
+      findsOneWidget,
+    );
     await tester.tap(find.text('Start Claim Form'));
     await tester.pumpAndSettle();
 

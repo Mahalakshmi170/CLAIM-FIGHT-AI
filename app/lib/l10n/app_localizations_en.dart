@@ -413,7 +413,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get registerErrorEmailExists =>
-      'An account with this email already exists in this demo session.';
+      'An account with this email already exists.';
 
   @override
   String get otpTitle => 'Verify your email address';

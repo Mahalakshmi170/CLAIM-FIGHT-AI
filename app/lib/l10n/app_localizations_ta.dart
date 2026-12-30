@@ -417,7 +417,7 @@ class AppLocalizationsTa extends AppLocalizations {
 
   @override
   String get registerErrorEmailExists =>
-      'இந்த மின்னஞ்சலில் ஏற்கனவே ஒரு மாதிரிக் கணக்கு உள்ளது.';
+      'இந்த மின்னஞ்சலில் ஏற்கனவே ஒரு கணக்கு உள்ளது.';
 
   @override
   String get otpTitle => 'மின்னஞ்சல் முகவரியைச் சரிபார்க்கவும்';

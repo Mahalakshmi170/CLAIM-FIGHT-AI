@@ -133,7 +133,7 @@
   "registerAlreadyHave": "Already registered?",
   "registerSignInInstead": "Sign in instead",
   "registerFooter": "DPDP-aligned data minimisation • Delete your documents anytime",
-  "registerErrorEmailExists": "An account with this email already exists in this demo session.",
+  "registerErrorEmailExists": "An account with this email already exists.",
 
   "otpTitle": "Verify your email address",
   "otpSubtitle": "Enter the 6-digit demo verification code for",

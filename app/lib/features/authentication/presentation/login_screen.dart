@@ -73,6 +73,7 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
     }
 
     ref.read(isAuthenticatedProvider.notifier).signInDemo();
+    ref.invalidate(currentUserProvider);
     context.go(AppRoutes.dashboard);
   }
 

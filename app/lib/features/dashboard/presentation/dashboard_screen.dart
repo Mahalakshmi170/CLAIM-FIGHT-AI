@@ -32,21 +32,42 @@ class DashboardScreen extends ConsumerWidget {
       loading: () => '',
       error: (error, stackTrace) => '',
     );
-    final claims = ref.watch(claimsListProvider);
-    final primaryClaim = claims.first;
+    final claimsAsync = ref.watch(claimsListProvider);
+    final claims = claimsAsync.asData?.value ?? const <ClaimRecord>[];
+    final primaryClaim = claims.firstOrNull;
+    final primaryAnalysisAsync = primaryClaim == null
+        ? null
+        : ref.watch(claimAnalysisProvider(primaryClaim.id));
+    final primaryReadiness = primaryAnalysisAsync?.asData?.value.readiness;
+    ref.listen(claimsListProvider, (previous, next) {
+      final firstClaim = next.asData?.value.firstOrNull;
+      if (firstClaim != null && ref.read(activeClaimIdProvider).isEmpty) {
+        ref.read(activeClaimIdProvider.notifier).select(firstClaim.id);
+      }
+    });
+
+    void openWorkspace(String claimId, String route) {
+      ref.read(activeClaimIdProvider.notifier).select(claimId);
+      context.go(route);
+    }
+
     final sizeClass = Breakpoints.of(context);
     final isDesktop = sizeClass == ScreenSizeClass.desktop;
 
-    final rejectedCount =
-        claims.where((c) => c.status == ClaimStatus.rejected).length;
-    final draftCount =
-        claims.where((c) => c.status == ClaimStatus.draft).length;
+    final rejectedCount = claims
+        .where((c) => c.status == ClaimStatus.rejected)
+        .length;
+    final draftCount = claims
+        .where((c) => c.status == ClaimStatus.draft)
+        .length;
 
     return SingleChildScrollView(
       padding: EdgeInsets.all(isDesktop ? 24 : 16),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTokens.maxContentWidth),
+          constraints: const BoxConstraints(
+            maxWidth: AppTokens.maxContentWidth,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -62,6 +83,16 @@ class DashboardScreen extends ConsumerWidget {
                 ),
               ),
               const SizedBox(height: 20),
+              if (claimsAsync.isLoading && claims.isEmpty)
+                const Center(child: CircularProgressIndicator())
+              else if (claimsAsync.hasError && claims.isEmpty)
+                AppCard(
+                  child: Text(
+                    'Unable to load claims: ${claimsAsync.error}',
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: AppColors.error),
+                  ),
+                ),
               LayoutBuilder(
                 builder: (context, constraints) {
                   final cols = constraints.maxWidth >= 900
@@ -89,38 +120,57 @@ class DashboardScreen extends ConsumerWidget {
                         width: tileWidth,
                         child: KpiMetricCard(
                           label: l10n.statusMissing,
-                          value: '${primaryClaim.missingDocumentsCount}',
-                          caption: primaryClaim.id,
+                          value: primaryClaim == null
+                              ? '—'
+                              : '${primaryClaim.missingDocumentsCount}',
+                          caption: primaryClaim?.id ?? '',
                           icon: Icons.warning_amber_outlined,
                           iconColor: AppColors.warning,
-                          onTap: () => context.go(
-                            AppRoutes.docUploadCenter(primaryClaim.id),
-                          ),
+                          onTap: primaryClaim == null
+                              ? () => context.go(AppRoutes.claims)
+                              : () => openWorkspace(
+                                  primaryClaim.id,
+                                  AppRoutes.docUploadCenter(primaryClaim.id),
+                                ),
                         ),
                       ),
                       SizedBox(
                         width: tileWidth,
                         child: KpiMetricCard(
                           label: l10n.navDocumentCenter,
-                          value:
-                              '${primaryClaim.coreUploadedCount} / ${primaryClaim.coreDocumentsCount}',
+                          value: primaryClaim == null
+                              ? '—'
+                              : '${primaryClaim.coreUploadedCount} / ${primaryClaim.coreDocumentsCount}',
                           caption: l10n.statusUploaded,
                           icon: Icons.description_outlined,
-                          onTap: () => context.go(
-                            AppRoutes.docLibrary(primaryClaim.id),
-                          ),
+                          onTap: primaryClaim == null
+                              ? () => context.go(AppRoutes.claims)
+                              : () => openWorkspace(
+                                  primaryClaim.id,
+                                  AppRoutes.docLibrary(primaryClaim.id),
+                                ),
                         ),
                       ),
                       SizedBox(
                         width: tileWidth,
                         child: KpiMetricCard(
                           label: l10n.readinessScoreLabel,
-                          value: '${primaryClaim.readiness.totalScore} / 100',
-                          caption: l10n.readinessDisclaimer,
+                          value: primaryClaim == null
+                              ? '—'
+                              : primaryAnalysisAsync?.hasError == true
+                              ? 'Unavailable'
+                              : primaryReadiness == null
+                              ? '—'
+                              : '${primaryReadiness.score} / ${primaryReadiness.maxScore}',
+                          caption:
+                              'Preparation Readiness, Not Chance of Approval',
                           icon: Icons.fact_check_outlined,
-                          onTap: () => context.go(
-                            AppRoutes.analysisOverview(primaryClaim.id),
-                          ),
+                          onTap: primaryClaim == null
+                              ? () => context.go(AppRoutes.claims)
+                              : () => openWorkspace(
+                                  primaryClaim.id,
+                                  AppRoutes.analysisOverview(primaryClaim.id),
+                                ),
                         ),
                       ),
                     ],
@@ -133,9 +183,8 @@ class DashboardScreen extends ConsumerWidget {
                   Expanded(
                     child: Text(
                       l10n.navMyClaims,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            color: AppColors.primaryNavy,
-                          ),
+                      style: Theme.of(context).textTheme.headlineSmall
+                          ?.copyWith(color: AppColors.primaryNavy),
                     ),
                   ),
                   TextButton(
@@ -145,10 +194,19 @@ class DashboardScreen extends ConsumerWidget {
                 ],
               ),
               const SizedBox(height: 12),
-              for (final claim in claims) ...[
-                _ClaimOverviewCard(claim: claim),
-                const SizedBox(height: 12),
-              ],
+              if (claims.isEmpty && !claimsAsync.isLoading)
+                AppCard(
+                  child: Text(
+                    claimsAsync.hasError
+                        ? 'Claims are unavailable. Please try again.'
+                        : 'No claims yet. Create a claim to get started.',
+                  ),
+                )
+              else
+                for (final claim in claims) ...[
+                  _ClaimOverviewCard(claim: claim),
+                  const SizedBox(height: 12),
+                ],
             ],
           ),
         ),
@@ -157,16 +215,18 @@ class DashboardScreen extends ConsumerWidget {
   }
 }
 
-class _ClaimOverviewCard extends StatelessWidget {
+class _ClaimOverviewCard extends ConsumerWidget {
   const _ClaimOverviewCard({required this.claim});
 
   final ClaimRecord claim;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
     final isRejected = claim.status == ClaimStatus.rejected;
+    final analysisAsync = ref.watch(claimAnalysisProvider(claim.id));
+    final readiness = analysisAsync.asData?.value.readiness;
 
     return AppCard(
       padding: const EdgeInsets.all(20),
@@ -187,10 +247,8 @@ class _ClaimOverviewCard extends StatelessWidget {
               ),
               ProvenanceBadge(provenance: claim.provenance),
               StatusPill(
-                label: isRejected ? l10n.statusRejected : l10n.statusDraft,
-                tone: isRejected
-                    ? StatusPillTone.error
-                    : StatusPillTone.neutral,
+                label: claim.status.displayLabel,
+                tone: isRejected ? StatusPillTone.error : StatusPillTone.info,
               ),
             ],
           ),
@@ -234,10 +292,22 @@ class _ClaimOverviewCard extends StatelessWidget {
           ),
           if (isRejected) ...[
             const SizedBox(height: 14),
-            ReadinessProgressBar(
-              readiness: claim.readiness,
-              showDisclaimer: true,
-            ),
+            if (readiness != null)
+              ReadinessProgressBar(
+                readiness: readiness.toBreakdown(),
+                showDisclaimer: true,
+              )
+            else
+              Text(
+                analysisAsync.hasError
+                    ? 'Preparation readiness is unavailable.'
+                    : analysisAsync.asData?.value.isDemo == true
+                    ? 'Demo data — readiness is not calculated from real documents.'
+                    : 'Calculating preparation readiness…',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: AppColors.onSurfaceVariant,
+                ),
+              ),
           ],
           const SizedBox(height: 14),
           Wrap(
@@ -245,12 +315,17 @@ class _ClaimOverviewCard extends StatelessWidget {
             runSpacing: 10,
             children: [
               OutlinedButton(
-                onPressed: () =>
-                    context.go(AppRoutes.analysisOverview(claim.id)),
+                onPressed: () {
+                  ref.read(activeClaimIdProvider.notifier).select(claim.id);
+                  context.go(AppRoutes.analysisOverview(claim.id));
+                },
                 child: Text(l10n.actionViewAnalysis),
               ),
               ElevatedButton(
-                onPressed: () => context.go(AppRoutes.claimDetail(claim.id)),
+                onPressed: () {
+                  ref.read(activeClaimIdProvider.notifier).select(claim.id);
+                  context.go(AppRoutes.claimDetail(claim.id));
+                },
                 child: Text(l10n.actionOpenClaim),
               ),
             ],

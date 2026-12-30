@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../core/responsive/breakpoints.dart';
 import '../../../core/router/app_routes.dart';
+import '../../../core/demo/demo_seed_data.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/theme/app_typography.dart';
@@ -53,14 +54,27 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final theme = Theme.of(context);
-    final claim = ref.watch(activeClaimProvider);
+    final claim = DemoSeedData.primaryClaim;
     final sizeClass = Breakpoints.of(context);
     final isDesktop = sizeClass == ScreenSizeClass.desktop;
     final isMobile = sizeClass == ScreenSizeClass.mobile;
 
     void openDemoDashboard() {
+      ref.read(useMockRepositoriesProvider.notifier).enableDemoMode();
       ref.read(isAuthenticatedProvider.notifier).signInDemo();
       context.go(AppRoutes.dashboard);
+    }
+
+    void openLiveSignIn(String route) {
+      ref.read(useMockRepositoriesProvider.notifier).useConfiguredMode();
+      context.go(route);
+    }
+
+    void openDemoClause(String claimId) {
+      ref.read(useMockRepositoriesProvider.notifier).enableDemoMode();
+      ref.read(isAuthenticatedProvider.notifier).signInDemo();
+      ref.read(activeClaimIdProvider.notifier).select(claimId);
+      context.go(AppRoutes.policyPageViewer(claimId));
     }
 
     return Scaffold(
@@ -71,8 +85,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
             onHowItWorks: () => _scrollTo(_workflowKey),
             onPrivacyTrust: () => _scrollTo(_trustKey),
             onSampleCase: () => _scrollTo(_sampleKey),
-            onSignIn: () => context.go(AppRoutes.login),
-            onGetStarted: () => context.go(AppRoutes.register),
+            onSignIn: () => openLiveSignIn(AppRoutes.login),
+            onGetStarted: () => openLiveSignIn(AppRoutes.register),
           ),
           Expanded(
             child: SingleChildScrollView(
@@ -101,26 +115,26 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                                     child: _HeroSection(
                                       trustKey: _trustKey,
                                       onAnalyze: () =>
-                                          context.go(AppRoutes.register),
+                                          openLiveSignIn(AppRoutes.register),
+                                      onSignIn: () =>
+                                          openLiveSignIn(AppRoutes.login),
                                       onViewDemo: openDemoDashboard,
                                     ),
                                   ),
                                   const SizedBox(width: 40),
-                                  if (claim != null)
-                                    Expanded(
-                                      flex: 5,
-                                      child: Container(
-                                        key: _sampleKey,
-                                        child: _DemoClaimPreviewCard(
-                                          claim: claim,
-                                          onOpenClause: () => context.go(
-                                            AppRoutes.policyPageViewer(
-                                              claim.id,
-                                            ),
-                                          ),
-                                        ),
+                                  Expanded(
+                                    flex: 5,
+                                    child: Container(
+                                      key: _sampleKey,
+                                      child: _DemoClaimPreviewCard(
+                                        claim: claim,
+                                        onSignIn: () =>
+                                            openLiveSignIn(AppRoutes.login),
+                                        onOpenClause: () =>
+                                            openDemoClause(claim.id),
                                       ),
                                     ),
+                                  ),
                                 ],
                               )
                             : Column(
@@ -129,21 +143,22 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                                   _HeroSection(
                                     trustKey: _trustKey,
                                     onAnalyze: () =>
-                                        context.go(AppRoutes.register),
+                                        openLiveSignIn(AppRoutes.register),
+                                    onSignIn: () =>
+                                        openLiveSignIn(AppRoutes.login),
                                     onViewDemo: openDemoDashboard,
                                   ),
-                                  if (claim != null) ...[
-                                    const SizedBox(height: 28),
-                                    Container(
-                                      key: _sampleKey,
-                                      child: _DemoClaimPreviewCard(
-                                        claim: claim,
-                                        onOpenClause: () => context.go(
-                                          AppRoutes.policyPageViewer(claim.id),
-                                        ),
-                                      ),
+                                  const SizedBox(height: 28),
+                                  Container(
+                                    key: _sampleKey,
+                                    child: _DemoClaimPreviewCard(
+                                      claim: claim,
+                                      onSignIn: () =>
+                                          openLiveSignIn(AppRoutes.login),
+                                      onOpenClause: () =>
+                                          openDemoClause(claim.id),
                                     ),
-                                  ],
+                                  ),
                                 ],
                               ),
                       ),
@@ -169,10 +184,11 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                           children: [
                             Text(
                               l10n.workflowHeading,
-                              style: (isMobile
-                                      ? theme.textTheme.headlineMedium
-                                      : theme.textTheme.headlineLarge)
-                                  ?.copyWith(color: AppColors.primaryNavy),
+                              style:
+                                  (isMobile
+                                          ? theme.textTheme.headlineMedium
+                                          : theme.textTheme.headlineLarge)
+                                      ?.copyWith(color: AppColors.primaryNavy),
                             ),
                             const SizedBox(height: 8),
                             ConstrainedBox(
@@ -193,7 +209,7 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                                 const gap = 16.0;
                                 final width =
                                     (constraints.maxWidth - gap * (cols - 1)) /
-                                        cols;
+                                    cols;
                                 final steps = [
                                   (
                                     Icons.description_outlined,
@@ -244,8 +260,8 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                                                   color: s.$2,
                                                   borderRadius:
                                                       BorderRadius.circular(
-                                                    AppTokens.radiusDefault,
-                                                  ),
+                                                        AppTokens.radiusDefault,
+                                                      ),
                                                 ),
                                                 child: Icon(
                                                   s.$1,
@@ -257,19 +273,21 @@ class _WelcomeScreenState extends ConsumerState<WelcomeScreen> {
                                               Text(
                                                 s.$4,
                                                 style: theme
-                                                    .textTheme.titleMedium
+                                                    .textTheme
+                                                    .titleMedium
                                                     ?.copyWith(
-                                                  color: AppColors.primaryNavy,
-                                                ),
+                                                      color:
+                                                          AppColors.primaryNavy,
+                                                    ),
                                               ),
                                               const SizedBox(height: 6),
                                               Text(
                                                 s.$5,
                                                 style: theme.textTheme.bodySmall
                                                     ?.copyWith(
-                                                  color: AppColors
-                                                      .onSurfaceVariant,
-                                                ),
+                                                      color: AppColors
+                                                          .onSurfaceVariant,
+                                                    ),
                                               ),
                                             ],
                                           ),
@@ -369,23 +387,21 @@ class _LandingHeader extends StatelessWidget {
       ),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTokens.maxContentWidth),
+          constraints: const BoxConstraints(
+            maxWidth: AppTokens.maxContentWidth,
+          ),
           child: LayoutBuilder(
             builder: (context, constraints) {
               final width = constraints.maxWidth;
               // Account for wider Tamil labels so no Row overflow can occur.
-              final showFullDesktopNav =
-                  width >= (isTamil ? 1240 : 1040);
-              final showCompactTabletAuth =
-                  width >= (isTamil ? 760 : 620);
+              final showFullDesktopNav = width >= (isTamil ? 1240 : 1040);
+              final showCompactTabletAuth = width >= (isTamil ? 760 : 620);
               final showTagline = width >= 380;
 
               if (showFullDesktopNav) {
                 return Row(
                   children: [
-                    Flexible(
-                      child: AppBrandMark(showTagline: showTagline),
-                    ),
+                    Flexible(child: AppBrandMark(showTagline: showTagline)),
                     const SizedBox(width: 16),
                     TextButton(
                       onPressed: onHowItWorks,
@@ -559,11 +575,13 @@ class _HeroSection extends StatelessWidget {
   const _HeroSection({
     required this.trustKey,
     required this.onAnalyze,
+    required this.onSignIn,
     required this.onViewDemo,
   });
 
   final GlobalKey trustKey;
   final VoidCallback onAnalyze;
+  final VoidCallback onSignIn;
   final VoidCallback onViewDemo;
 
   @override
@@ -583,10 +601,11 @@ class _HeroSection extends StatelessWidget {
         const SizedBox(height: 18),
         Text(
           l10n.heroHeadline,
-          style: (isMobile
-                  ? theme.textTheme.displayMedium
-                  : theme.textTheme.displayLarge)
-              ?.copyWith(color: AppColors.primaryNavy),
+          style:
+              (isMobile
+                      ? theme.textTheme.displayMedium
+                      : theme.textTheme.displayLarge)
+                  ?.copyWith(color: AppColors.primaryNavy),
         ),
         const SizedBox(height: 16),
         Text(
@@ -610,10 +629,7 @@ class _HeroSection extends StatelessWidget {
               child: Text(l10n.heroCtaDemo),
             ),
             if (isMobile)
-              TextButton(
-                onPressed: () => context.go(AppRoutes.login),
-                child: Text(l10n.actionSignIn),
-              ),
+              TextButton(onPressed: onSignIn, child: Text(l10n.actionSignIn)),
           ],
         ),
         const SizedBox(height: 28),
@@ -678,10 +694,7 @@ class _TrustItem extends StatelessWidget {
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(
-                  desc,
-                  style: theme.textTheme.bodySmall,
-                ),
+                Text(desc, style: theme.textTheme.bodySmall),
               ],
             ),
           ),
@@ -694,10 +707,12 @@ class _TrustItem extends StatelessWidget {
 class _DemoClaimPreviewCard extends StatelessWidget {
   const _DemoClaimPreviewCard({
     required this.claim,
+    required this.onSignIn,
     required this.onOpenClause,
   });
 
   final ClaimRecord claim;
+  final VoidCallback onSignIn;
   final VoidCallback onOpenClause;
 
   @override
@@ -771,15 +786,14 @@ class _DemoClaimPreviewCard extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        l10n.readinessScoreLabel,
+                        'Preparation Readiness, Not Chance of Approval',
                         style: theme.textTheme.bodySmall,
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        '${claim.readiness.totalScore} / 100',
-                        style: theme.textTheme.headlineSmall?.copyWith(
-                          color: AppColors.primaryNavy,
-                          fontWeight: FontWeight.w700,
+                        'No calculated score in the demo preview',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: AppColors.onSurfaceVariant,
                         ),
                       ),
                     ],
@@ -819,10 +833,7 @@ class _DemoClaimPreviewCard extends StatelessWidget {
           ),
           if (claim.citedClause != null) ...[
             const SizedBox(height: 12),
-            CitationChip(
-              clause: claim.citedClause!,
-              onTap: onOpenClause,
-            ),
+            CitationChip(clause: claim.citedClause!, onTap: onOpenClause),
           ],
         ],
       ),

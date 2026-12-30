@@ -1,3 +1,4 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,7 +7,6 @@ import '../../../core/router/app_routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/formatters.dart';
-import '../../../core/auth/secure_token_store.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/page_header.dart';
 import '../../../core/widgets/provenance_badge.dart';
@@ -18,8 +18,7 @@ class ClaimReviewScreen extends ConsumerStatefulWidget {
   const ClaimReviewScreen({super.key});
 
   @override
-  ConsumerState<ClaimReviewScreen> createState() =>
-      _ClaimReviewScreenState();
+  ConsumerState<ClaimReviewScreen> createState() => _ClaimReviewScreenState();
 }
 
 class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
@@ -40,7 +39,9 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
           icon: const Icon(Icons.arrow_back),
           onPressed: () => context.go(AppRoutes.newClaimRejection),
         ),
-        title: Text(ta ? 'கோரிக்கை மதிப்பாய்வு' : 'Review & Confirm Claim Details'),
+        title: Text(
+          ta ? 'கோரிக்கை மதிப்பாய்வு' : 'Review & Confirm Claim Details',
+        ),
       ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24),
@@ -54,9 +55,7 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
                   children: [
                     Expanded(
                       child: Text(
-                        ta
-                            ? 'உருவாக்குவதற்கு முன் விவரங்களைச் சரிபார்க்கவும்'
-                            : 'Verify every detail before creating the workspace',
+                        ta ? 'உருவாக்குவதற்கு முன் விவரங்களைச் சரிபார்க்கவும்' : 'Verify every detail before creating the workspace',
                         style: theme.textTheme.headlineMedium?.copyWith(
                           color: AppColors.primaryNavy,
                         ),
@@ -69,11 +68,19 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
                 ),
                 const SizedBox(height: 16),
                 _ReviewCard(
-                  title: ta ? '1. மருத்துவமனை & சிகிச்சை' : '1. Hospital & Treatment',
+                  title: ta
+                      ? '1. மருத்துவமனை & சிகிச்சை'
+                      : '1. Hospital & Treatment',
                   onEdit: () => context.go(AppRoutes.newClaimInfo),
                   children: [
-                    _ReviewField(ta ? 'மருத்துவமனை' : 'Hospital', draft.hospitalName),
-                    _ReviewField(ta ? 'உறவு' : 'Relationship', draft.patientRelationship),
+                    _ReviewField(
+                      ta ? 'மருத்துவமனை' : 'Hospital',
+                      draft.hospitalName,
+                    ),
+                    _ReviewField(
+                      ta ? 'உறவு' : 'Relationship',
+                      draft.patientRelationship,
+                    ),
                     _ReviewField(
                       ta ? 'சிகிச்சை தேதிகள்' : 'Treatment dates',
                       draft.admissionDate == null || draft.dischargeDate == null
@@ -95,8 +102,15 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
                   title: ta ? '2. காப்பீட்டு பாலிசி' : '2. Insurance Policy',
                   onEdit: () => context.go(AppRoutes.newClaimPolicy),
                   children: [
-                    _ReviewField(ta ? 'காப்பீட்டாளர்' : 'Insurer', draft.insurerName),
-                    _ReviewField(ta ? 'பாலிசி எண்' : 'Policy number', draft.policyNumber, mono: true),
+                    _ReviewField(
+                      ta ? 'காப்பீட்டாளர்' : 'Insurer',
+                      draft.insurerName,
+                    ),
+                    _ReviewField(
+                      ta ? 'பாலிசி எண்' : 'Policy number',
+                      draft.policyNumber,
+                      mono: true,
+                    ),
                     _ReviewField(ta ? 'வகை' : 'Policy type', draft.policyType),
                     _ReviewField(
                       ta ? 'காப்பீட்டு தொகை' : 'Sum insured',
@@ -107,7 +121,9 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
                 ),
                 const SizedBox(height: 12),
                 _ReviewCard(
-                  title: ta ? '3. நிராகரிப்பு சுருக்கம்' : '3. Rejection Summary',
+                  title: ta
+                      ? '3. நிராகரிப்பு சுருக்கம்'
+                      : '3. Rejection Summary',
                   onEdit: () => context.go(AppRoutes.newClaimRejection),
                   children: [
                     _ReviewField(
@@ -125,8 +141,8 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
                       ta ? 'கூறப்பட்ட காரணம்' : 'Stated reason',
                       draft.unknownRejectionWording
                           ? (ta
-                              ? 'காரணம் கடிதத்தில் இருந்து பிரித்தெடுக்கப்படும்'
-                              : 'To be extracted from the rejection letter')
+                                ? 'காரணம் கடிதத்தில் இருந்து பிரித்தெடுக்கப்படும்'
+                                : 'To be extracted from the rejection letter')
                           : draft.rejectionReason,
                     ),
                   ],
@@ -144,9 +160,8 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
                     if (_error != null)
                       Text(
                         _error!,
-                        style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                              color: AppColors.error,
-                            ),
+                        style: Theme.of(context).textTheme.bodySmall
+                            ?.copyWith(color: AppColors.error),
                       ),
                     ElevatedButton(
                       onPressed: _creating ? null : () => _createClaim(context),
@@ -179,106 +194,79 @@ class _ClaimReviewScreenState extends ConsumerState<ClaimReviewScreen> {
       _creating = true;
       _error = null;
     });
-    ClaimRecord claim;
-    String? token;
     try {
-      token = await const SecureTokenStore().getToken()
-          .timeout(const Duration(milliseconds: 150));
-    } catch (_) {
-      token = null;
-    }
-    if (token == null) {
-      final timestamp = DateTime.now();
-      final sequence =
-          125 + ref.read(createdClaimsProvider).length;
-      final id =
-          'CFA-${timestamp.year}-${sequence.toString().padLeft(6, '0')}';
-      claim = ClaimRecord(
-        id: id,
-        hospitalName: draft.hospitalName,
-        insurerName: draft.insurerName,
-        policyName:
-            draft.policyName.isEmpty ? draft.policyType : draft.policyName,
-        policyNumber: draft.policyNumber,
-        admissionDate: draft.admissionDate ?? timestamp,
-        dischargeDate: draft.dischargeDate ?? timestamp,
-        rejectionDate: draft.rejectionDate,
-        claimedAmount: draft.claimedAmount,
-        approvedAmount: draft.approvedAmount,
-        sumInsured: draft.sumInsured,
-        status: draft.rejectionDate == null
-            ? ClaimStatus.draft
-            : ClaimStatus.rejected,
-        rejectionReasonTitle: draft.rejectionReason.isEmpty
-            ? 'Rejection details pending document extraction'
-            : draft.rejectionReason,
-        rejectionReasonSummary: draft.unknownRejectionWording
-            ? 'Upload the rejection letter to extract and verify the exact wording.'
-            : draft.rejectionReason,
-        readiness: const ReadinessBreakdown(
-          documentCompleteness: 0,
-          policyEvidence: 0,
-          rejectionClarity: 0,
-          medicalEvidence: 0,
-          missingInfoAssessment: 0,
-          inconsistencyAssessment: 0,
-        ),
-        citedClause: null,
-        documents: const [],
-        provenance: DataProvenance.userEntered,
-      );
-    } else {
-      try {
-        claim = await ref.read(apiClaimRepositoryProvider).createClaim(draft);
-      } catch (_) {
-      final timestamp = DateTime.now();
-      final sequence =
-          125 + ref.read(createdClaimsProvider).length;
-      final id =
-          'CFA-${timestamp.year}-${sequence.toString().padLeft(6, '0')}';
-      claim = ClaimRecord(
-        id: id,
-        hospitalName: draft.hospitalName,
-        insurerName: draft.insurerName,
-        policyName:
-            draft.policyName.isEmpty ? draft.policyType : draft.policyName,
-        policyNumber: draft.policyNumber,
-        admissionDate: draft.admissionDate ?? timestamp,
-        dischargeDate: draft.dischargeDate ?? timestamp,
-        rejectionDate: draft.rejectionDate,
-        claimedAmount: draft.claimedAmount,
-        approvedAmount: draft.approvedAmount,
-        sumInsured: draft.sumInsured,
-        status: draft.rejectionDate == null
-            ? ClaimStatus.draft
-            : ClaimStatus.rejected,
-        rejectionReasonTitle: draft.rejectionReason.isEmpty
-            ? 'Rejection details pending document extraction'
-            : draft.rejectionReason,
-        rejectionReasonSummary: draft.unknownRejectionWording
-            ? 'Upload the rejection letter to extract and verify the exact wording.'
-            : draft.rejectionReason,
-        readiness: const ReadinessBreakdown(
-          documentCompleteness: 0,
-          policyEvidence: 0,
-          rejectionClarity: 0,
-          medicalEvidence: 0,
-          missingInfoAssessment: 0,
-          inconsistencyAssessment: 0,
-        ),
-        citedClause: null,
-        documents: const [],
-        provenance: DataProvenance.userEntered,
-      );
+      final isMock = ref.read(useMockRepositoriesProvider);
+      final claim = isMock
+          ? _createMockClaim(draft)
+          : await ref.read(apiClaimRepositoryProvider).createClaim(draft);
+      if (isMock) {
+        ref.read(createdClaimsProvider.notifier).add(claim);
+      } else {
+        ref.invalidate(claimsListProvider);
       }
+      ref.read(activeClaimIdProvider.notifier).select(claim.id);
+      if (!mounted) return;
+      setState(() => _creating = false);
+      router.go(AppRoutes.newClaimSuccess);
+    } on Exception catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _error = _claimCreationError(error);
+        _creating = false;
+      });
     }
-    if (!mounted) return;
-    final id = claim.id;
-    ref.read(createdClaimsProvider.notifier).add(claim);
-    ref.read(activeClaimIdProvider.notifier).select(id);
-    setState(() => _creating = false);
-    if (!mounted) return;
-    router.go(AppRoutes.newClaimSuccess);
+  }
+
+  ClaimRecord _createMockClaim(NewClaimDraft draft) {
+    final timestamp = DateTime.now();
+    final sequence = 125 + ref.read(createdClaimsProvider).length;
+    final id = 'CFA-${timestamp.year}-${sequence.toString().padLeft(6, '0')}';
+    return ClaimRecord(
+      id: id,
+      hospitalName: draft.hospitalName,
+      insurerName: draft.insurerName,
+      policyName: draft.policyName.isEmpty
+          ? draft.policyType
+          : draft.policyName,
+      policyNumber: draft.policyNumber,
+      admissionDate: draft.admissionDate ?? timestamp,
+      dischargeDate: draft.dischargeDate ?? timestamp,
+      rejectionDate: draft.rejectionDate,
+      claimedAmount: draft.claimedAmount,
+      approvedAmount: draft.approvedAmount,
+      sumInsured: draft.sumInsured,
+      status: draft.rejectionDate == null
+          ? ClaimStatus.draft
+          : ClaimStatus.rejected,
+      rejectionReasonTitle: draft.rejectionReason.isEmpty
+          ? 'Rejection details pending document extraction'
+          : draft.rejectionReason,
+      rejectionReasonSummary: draft.unknownRejectionWording
+          ? 'Upload the rejection letter to extract and verify the exact wording.'
+          : draft.rejectionReason,
+      readiness: const ReadinessBreakdown(
+        documentCompleteness: 0,
+        policyEvidence: 0,
+        rejectionClarity: 0,
+        medicalEvidence: 0,
+        missingInfoAssessment: 0,
+        inconsistencyAssessment: 0,
+      ),
+      citedClause: null,
+      documents: const [],
+      provenance: DataProvenance.userEntered,
+    );
+  }
+
+  String _claimCreationError(Exception error) {
+    if (error is DioException) {
+      final response = error.response?.data;
+      if (response is Map && response['detail'] is String) {
+        return response['detail'] as String;
+      }
+      return error.message ?? 'The backend could not create this claim.';
+    }
+    return 'The claim could not be created: $error';
   }
 }
 
@@ -336,7 +324,10 @@ class _ReviewCard extends StatelessWidget {
                 runSpacing: 16,
                 children: [
                   for (final child in children)
-                    SizedBox(width: (constraints.maxWidth - 24) / 2, child: child),
+                    SizedBox(
+                      width: (constraints.maxWidth - 24) / 2,
+                      child: child,
+                    ),
                 ],
               );
             },
@@ -361,9 +352,8 @@ class _ReviewField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: AppColors.onSurfaceVariant),
         ),
         const SizedBox(height: 4),
         Text(
@@ -387,11 +377,7 @@ class ClaimCreationSuccessScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final ta = ref.watch(localeProvider).languageCode == 'ta';
     final id = ref.watch(activeClaimIdProvider);
-    final claim = ref
-        .watch(claimsListProvider)
-        .where((item) => item.id == id)
-        .cast<ClaimRecord?>()
-        .firstWhere((item) => item != null, orElse: () => null);
+    final claimsAsync = ref.watch(claimsListProvider);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -421,16 +407,17 @@ class ClaimCreationSuccessScreen extends ConsumerWidget {
                   ),
                   const SizedBox(height: 16),
                   Text(
-                    ta ? 'கோரிக்கை பணியகம் உருவாக்கப்பட்டது' : 'Claim Workspace Created',
+                    ta
+                        ? 'கோரிக்கை பணியகம் உருவாக்கப்பட்டது'
+                        : 'Claim Workspace Created',
                     textAlign: TextAlign.center,
-                    style: Theme.of(context).textTheme.headlineMedium?.copyWith(
-                          color: AppColors.primaryNavy,
-                        ),
+                    style: Theme.of(context).textTheme.headlineMedium
+                        ?.copyWith(color: AppColors.primaryNavy),
                   ),
                   const SizedBox(height: 8),
-                  if (claim != null) ...[
+                  if (id.isNotEmpty) ...[
                     Text(
-                      claim.id,
+                      id,
                       style: const TextStyle(
                         fontFamily: 'monospace',
                         fontWeight: FontWeight.w700,
@@ -444,6 +431,16 @@ class ClaimCreationSuccessScreen extends ConsumerWidget {
                       textAlign: TextAlign.center,
                     ),
                   ],
+                  if (claimsAsync.hasError) ...[
+                    const SizedBox(height: 8),
+                    Text(
+                      'Claim created, but the claim list could not be refreshed: '
+                      '${claimsAsync.error}',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: AppColors.error),
+                    ),
+                  ],
                   const SizedBox(height: 24),
                   Wrap(
                     spacing: 12,
@@ -452,12 +449,19 @@ class ClaimCreationSuccessScreen extends ConsumerWidget {
                     children: [
                       OutlinedButton(
                         onPressed: () => context.go(AppRoutes.claimDetail(id)),
-                        child: Text(ta ? 'கோரிக்கை கண்ணோட்டம் திற' : 'Open Claim Overview'),
+                        child: Text(
+                          ta
+                              ? 'கோரிக்கை கண்ணோட்டம் திற'
+                              : 'Open Claim Overview',
+                        ),
                       ),
                       ElevatedButton.icon(
-                        onPressed: () => context.go(AppRoutes.docUploadCenter(id)),
+                        onPressed: () =>
+                            context.go(AppRoutes.docUploadCenter(id)),
                         icon: const Icon(Icons.upload_file_outlined),
-                        label: Text(ta ? 'ஆவணங்களைப் பதிவேற்று' : 'Upload Documents'),
+                        label: Text(
+                          ta ? 'ஆவணங்களைப் பதிவேற்று' : 'Upload Documents',
+                        ),
                       ),
                     ],
                   ),
@@ -471,40 +475,75 @@ class ClaimCreationSuccessScreen extends ConsumerWidget {
   }
 }
 
-class ClaimDetailScreen extends ConsumerWidget {
+class ClaimDetailScreen extends ConsumerStatefulWidget {
   const ClaimDetailScreen({required this.claimId, super.key});
 
   final String claimId;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<ClaimDetailScreen> createState() => _ClaimDetailScreenState();
+}
+
+class _ClaimDetailScreenState extends ConsumerState<ClaimDetailScreen> {
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) {
+        ref.read(activeClaimIdProvider.notifier).select(widget.claimId);
+      }
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final ta = ref.watch(localeProvider).languageCode == 'ta';
-    final claims = ref.watch(claimsListProvider);
-    final claim = claims.where((item) => item.id == claimId).firstOrNull;
+    final claimsAsync = ref.watch(claimsListProvider);
+    final claim = claimsAsync.asData?.value
+        .where((item) => item.id == widget.claimId)
+        .firstOrNull;
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTokens.maxContentWidth),
+          constraints: const BoxConstraints(
+            maxWidth: AppTokens.maxContentWidth,
+          ),
           child: claim == null
               ? AppCard(
                   child: Column(
                     children: [
-                      const Icon(
-                        Icons.folder_off_outlined,
-                        size: 40,
-                        color: AppColors.onSurfaceVariant,
-                      ),
+                      if (claimsAsync.isLoading)
+                        const CircularProgressIndicator()
+                      else
+                        const Icon(
+                          Icons.folder_off_outlined,
+                          size: 40,
+                          color: AppColors.onSurfaceVariant,
+                        ),
                       const SizedBox(height: 12),
                       Text(
-                        ta ? 'கோரிக்கை கிடைக்கவில்லை' : 'Claim not found',
+                        claimsAsync.isLoading
+                            ? (ta ? 'ஏற்றுகிறது...' : 'Loading claim...')
+                            : claimsAsync.hasError
+                            ? (ta
+                                  ? 'கோரிக்கைகளை ஏற்ற முடியவில்லை'
+                                  : 'Unable to load claims')
+                            : (ta
+                                  ? 'கோரிக்கை கிடைக்கவில்லை'
+                                  : 'Claim not found'),
                         style: Theme.of(context).textTheme.headlineSmall,
                       ),
+                      if (claimsAsync.hasError) Text('${claimsAsync.error}'),
                       const SizedBox(height: 8),
                       ElevatedButton(
                         onPressed: () => context.go(AppRoutes.claims),
-                        child: Text(ta ? 'எனது கோரிக்கைகளுக்குச் செல்' : 'Go to My Claims'),
+                        child: Text(
+                          ta
+                              ? 'எனது கோரிக்கைகளுக்குச் செல்'
+                              : 'Go to My Claims',
+                        ),
                       ),
                     ],
                   ),
@@ -514,20 +553,30 @@ class ClaimDetailScreen extends ConsumerWidget {
                   children: [
                     PageHeader(
                       title: claim.hospitalName,
-                      subtitle:
-                          '${claim.insurerName} • ${claim.policyNumber}',
+                      subtitle: '${claim.insurerName} • ${claim.policyNumber}',
                       trailing: Wrap(
                         spacing: 8,
                         runSpacing: 8,
                         children: [
                           ProvenanceBadge(provenance: claim.provenance),
                           StatusPill(
-                            label: claim.status == ClaimStatus.rejected
-                                ? (ta ? 'நிராகரிக்கப்பட்டது' : 'Rejected')
-                                : (ta ? 'வரைவு' : 'Draft'),
-                            tone: claim.status == ClaimStatus.rejected
-                                ? StatusPillTone.error
-                                : StatusPillTone.neutral,
+                            label: claim.status == ClaimStatus.rejected && ta
+                                ? 'நிராகரிக்கப்பட்டது'
+                                : claim.status == ClaimStatus.draft && ta
+                                ? 'வரைவு'
+                                : claim.status.displayLabel,
+                            tone: switch (claim.status) {
+                              ClaimStatus.rejected => StatusPillTone.error,
+                              ClaimStatus.approved => StatusPillTone.success,
+                              ClaimStatus.documentsPending ||
+                              ClaimStatus.additionalInformationRequested =>
+                                StatusPillTone.warning,
+                              ClaimStatus.submitted ||
+                              ClaimStatus.readyForSubmission ||
+                              ClaimStatus.underReview ||
+                              ClaimStatus.inReview => StatusPillTone.info,
+                              _ => StatusPillTone.neutral,
+                            },
                           ),
                         ],
                       ),
@@ -607,7 +656,9 @@ class ClaimDetailScreen extends ConsumerWidget {
                           onPressed: () =>
                               context.go(AppRoutes.analysisOverview(claim.id)),
                           icon: const Icon(Icons.troubleshoot_outlined),
-                          label: Text(ta ? 'பகுப்பாய்வைப் பார்க்க' : 'View Analysis'),
+                          label: Text(
+                            ta ? 'பகுப்பாய்வைப் பார்க்க' : 'View Analysis',
+                          ),
                         ),
                         OutlinedButton.icon(
                           onPressed: () =>
@@ -639,15 +690,17 @@ class _DetailMetric extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: AppColors.onSurfaceVariant,
-              ),
+          style: Theme.of(context).textTheme.labelSmall
+              ?.copyWith(color: AppColors.onSurfaceVariant),
         ),
         const SizedBox(height: 6),
         Text(
           value,
           style: mono
-              ? const TextStyle(fontFamily: 'monospace', fontWeight: FontWeight.w700)
+              ? const TextStyle(
+                  fontFamily: 'monospace',
+                  fontWeight: FontWeight.w700,
+                )
               : Theme.of(context).textTheme.titleMedium,
         ),
       ],

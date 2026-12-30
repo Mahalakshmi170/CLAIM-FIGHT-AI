@@ -13,6 +13,17 @@ class ClaimFightAiApp extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final locale = ref.watch(localeProvider);
+    if (!ref.watch(useMockRepositoriesProvider) &&
+        ref.watch(isAuthenticatedProvider)) {
+      ref.listen(accountPreferencesProvider, (_, next) {
+        final preferences = next.asData?.value;
+        if (preferences != null) {
+          ref
+              .read(localeProvider.notifier)
+              .setLocale(Locale(preferences.language));
+        }
+      });
+    }
     final router = ref.watch(appRouterProvider);
 
     return MaterialApp.router(
@@ -20,10 +31,7 @@ class ClaimFightAiApp extends ConsumerWidget {
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light(locale: locale),
       locale: locale,
-      supportedLocales: const [
-        Locale('en'),
-        Locale('ta'),
-      ],
+      supportedLocales: const [Locale('en'), Locale('ta')],
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

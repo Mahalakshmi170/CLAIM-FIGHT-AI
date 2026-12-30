@@ -1,32 +1,72 @@
 /// Explicit provenance tags so the UI always distinguishes synthetic demo data,
 /// facts extracted from documents, AI suggestions, and user-entered values.
-enum DataProvenance {
-  syntheticDemo,
-  extractedFact,
-  aiSuggestion,
-  userEntered,
-}
+enum DataProvenance { syntheticDemo, extractedFact, aiSuggestion, userEntered }
 
 enum ClaimStatus {
   draft,
+  documentsPending,
+  readyForSubmission,
+  submitted,
+  underReview,
+  additionalInformationRequested,
+  approved,
+  partiallyApproved,
   rejected,
   inReview,
   closed,
+  unknown,
 }
 
-enum DocumentStatus {
-  uploaded,
-  missing,
-  optional,
-  recommended,
-  processing,
+extension ClaimStatusPresentation on ClaimStatus {
+  String get apiValue => switch (this) {
+    ClaimStatus.draft => 'draft',
+    ClaimStatus.documentsPending => 'documents_pending',
+    ClaimStatus.readyForSubmission => 'ready_for_submission',
+    ClaimStatus.submitted => 'submitted',
+    ClaimStatus.underReview || ClaimStatus.inReview => 'under_review',
+    ClaimStatus.additionalInformationRequested =>
+      'additional_information_requested',
+    ClaimStatus.approved => 'approved',
+    ClaimStatus.partiallyApproved => 'partially_approved',
+    ClaimStatus.rejected => 'rejected',
+    ClaimStatus.closed => 'closed',
+    ClaimStatus.unknown => 'unknown',
+  };
+
+  String get displayLabel => switch (this) {
+    ClaimStatus.draft => 'Draft',
+    ClaimStatus.documentsPending => 'Documents Pending',
+    ClaimStatus.readyForSubmission => 'Ready for Submission',
+    ClaimStatus.submitted => 'Submitted',
+    ClaimStatus.underReview || ClaimStatus.inReview => 'Under Review',
+    ClaimStatus.additionalInformationRequested =>
+      'Additional Information Requested',
+    ClaimStatus.approved => 'Approved',
+    ClaimStatus.partiallyApproved => 'Partially Approved',
+    ClaimStatus.rejected => 'Rejected',
+    ClaimStatus.closed => 'Closed',
+    ClaimStatus.unknown => 'Unknown',
+  };
 }
 
-enum ReadinessBand {
-  readyForReview,
-  moreEvidenceNeeded,
-  incomplete,
-}
+ClaimStatus claimStatusFromApi(String value) => switch (value) {
+  'draft' => ClaimStatus.draft,
+  'documents_pending' => ClaimStatus.documentsPending,
+  'ready_for_submission' => ClaimStatus.readyForSubmission,
+  'submitted' => ClaimStatus.submitted,
+  'under_review' => ClaimStatus.underReview,
+  'additional_information_requested' =>
+    ClaimStatus.additionalInformationRequested,
+  'approved' => ClaimStatus.approved,
+  'partially_approved' => ClaimStatus.partiallyApproved,
+  'rejected' => ClaimStatus.rejected,
+  'closed' => ClaimStatus.closed,
+  _ => ClaimStatus.unknown,
+};
+
+enum DocumentStatus { uploaded, missing, optional, recommended, processing }
+
+enum ReadinessBand { readyForReview, moreEvidenceNeeded, incomplete }
 
 /// Exact 100-point preparation completeness rubric.
 /// Measures document & evidence completeness ONLY — never approval probability.
@@ -217,6 +257,8 @@ class ClaimEventRecord {
     required this.title,
     required this.detail,
     required this.timestamp,
+    this.eventType = 'activity',
+    this.status,
   });
 
   final String id;
@@ -224,6 +266,8 @@ class ClaimEventRecord {
   final String title;
   final String detail;
   final DateTime timestamp;
+  final String eventType;
+  final ClaimStatus? status;
 }
 
 class AppealDraftRecord {
@@ -242,11 +286,26 @@ class AppealDraftRecord {
   final DateTime updatedAt;
 }
 
+class GeneratedAppeal {
+  const GeneratedAppeal({
+    required this.id,
+    required this.content,
+    required this.conflicts,
+    required this.missingInformation,
+  });
+
+  final String id;
+  final String content;
+  final List<Map<String, dynamic>> conflicts;
+  final List<String> missingInformation;
+}
+
 class SubmissionRecord {
   const SubmissionRecord({
     required this.id,
     required this.claimId,
     required this.channel,
+    required this.insurerName,
     required this.reference,
     required this.submittedAt,
   });
@@ -254,8 +313,36 @@ class SubmissionRecord {
   final String id;
   final String claimId;
   final String channel;
-  final String reference;
+  final String insurerName;
+  final String? reference;
   final DateTime submittedAt;
+}
+
+class AccountPreferences {
+  const AccountPreferences({
+    required this.emailNotifications,
+    required this.appNotifications,
+    required this.language,
+  });
+
+  const AccountPreferences.defaults()
+    : emailNotifications = true,
+      appNotifications = true,
+      language = 'en';
+
+  final bool emailNotifications;
+  final bool appNotifications;
+  final String language;
+
+  AccountPreferences copyWith({
+    bool? emailNotifications,
+    bool? appNotifications,
+    String? language,
+  }) => AccountPreferences(
+    emailNotifications: emailNotifications ?? this.emailNotifications,
+    appNotifications: appNotifications ?? this.appNotifications,
+    language: language ?? this.language,
+  );
 }
 
 class NewClaimDraft {
@@ -308,6 +395,7 @@ class AppNotificationItem {
     required this.timestampLabel,
     required this.isRead,
     required this.provenance,
+    this.claimId,
   });
 
   final String id;
@@ -316,4 +404,5 @@ class AppNotificationItem {
   final String timestampLabel;
   final bool isRead;
   final DataProvenance provenance;
+  final String? claimId;
 }

@@ -51,6 +51,7 @@ class AdaptiveScaffold extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final activeClaimId = ref.watch(activeClaimIdProvider);
+    final workspaceLocation = activeClaimId.isEmpty ? AppRoutes.claims : null;
     final unreadCount = ref.watch(unreadNotificationCountProvider);
     final userAsync = ref.watch(currentUserProvider);
     final userInitials = userAsync.when(
@@ -79,26 +80,35 @@ class AdaptiveScaffold extends ConsumerWidget {
       _NavItem(
         icon: Icons.description_outlined,
         label: l10n.navDocumentCenter,
-        location: AppRoutes.docUploadCenter(activeClaimId),
-        matchPrefix: '/claims/$activeClaimId/documents',
+        location: workspaceLocation ?? AppRoutes.docUploadCenter(activeClaimId),
+        matchPrefix: activeClaimId.isEmpty
+            ? null
+            : '/claims/$activeClaimId/documents',
       ),
       _NavItem(
         icon: Icons.troubleshoot_outlined,
         label: l10n.navAiAnalysis,
-        location: AppRoutes.analysisOverview(activeClaimId),
-        matchPrefix: '/claims/$activeClaimId/analysis',
+        location:
+            workspaceLocation ?? AppRoutes.analysisOverview(activeClaimId),
+        matchPrefix: activeClaimId.isEmpty
+            ? null
+            : '/claims/$activeClaimId/analysis',
       ),
       _NavItem(
         icon: Icons.edit_document,
         label: l10n.navAppealWorkspace,
-        location: AppRoutes.appealOverview(activeClaimId),
-        matchPrefix: '/claims/$activeClaimId/appeal',
+        location: workspaceLocation ?? AppRoutes.appealOverview(activeClaimId),
+        matchPrefix: activeClaimId.isEmpty
+            ? null
+            : '/claims/$activeClaimId/appeal',
       ),
       _NavItem(
         icon: Icons.timeline_outlined,
         label: l10n.navAppealTracker,
-        location: AppRoutes.tracking(activeClaimId),
-        matchPrefix: '/claims/$activeClaimId/tracking',
+        location: workspaceLocation ?? AppRoutes.tracking(activeClaimId),
+        matchPrefix: activeClaimId.isEmpty
+            ? null
+            : '/claims/$activeClaimId/tracking',
       ),
       _NavItem(
         icon: Icons.notifications_outlined,
@@ -240,7 +250,8 @@ class AdaptiveScaffold extends ConsumerWidget {
         ),
         child: NavigationBar(
           selectedIndex: mobileIndex,
-          onDestinationSelected: (index) => context.go(mobileTabs[index].location),
+          onDestinationSelected: (index) =>
+              context.go(mobileTabs[index].location),
           destinations: [
             for (final item in mobileTabs)
               NavigationDestination(
@@ -334,9 +345,7 @@ class _DesktopSidebar extends StatelessWidget {
                                   item.label,
                                   maxLines: 1,
                                   overflow: TextOverflow.ellipsis,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .labelLarge
+                                  style: Theme.of(context).textTheme.labelLarge
                                       ?.copyWith(
                                         color: selected
                                             ? Colors.white
@@ -398,9 +407,9 @@ class _DesktopSidebar extends StatelessWidget {
                     Text(
                       faqLabel,
                       style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                            color: AppColors.sidebarMutedText,
-                            fontWeight: FontWeight.w600,
-                          ),
+                        color: AppColors.sidebarMutedText,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ],
                 ),
@@ -436,7 +445,6 @@ class _TopBar extends ConsumerStatefulWidget {
 
 class _TopBarState extends ConsumerState<_TopBar> {
   final TextEditingController _searchController = TextEditingController();
-  bool _suppressSearchChange = false;
 
   @override
   void dispose() {
@@ -468,17 +476,14 @@ class _TopBarState extends ConsumerState<_TopBar> {
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxWidth: 420),
                 child: TextField(
+                  key: const ValueKey('global-claim-search'),
                   controller: _searchController,
                   onChanged: (value) {
-                    if (_suppressSearchChange) return;
                     ref.read(claimSearchProvider.notifier).setQuery(value);
                     if (widget.currentPath != AppRoutes.claims &&
                         value.trim().isNotEmpty) {
                       context.go(AppRoutes.claims);
                     }
-                    _suppressSearchChange = true;
-                    _searchController.clear();
-                    _suppressSearchChange = false;
                   },
                   decoration: InputDecoration(
                     hintText: l10n.searchPlaceholder,
@@ -494,9 +499,7 @@ class _TopBarState extends ConsumerState<_TopBar> {
               ),
             )
           else
-            const Expanded(
-              child: AppBrandMark(compact: false),
-            ),
+            const Expanded(child: AppBrandMark(compact: false)),
           const SizedBox(width: 12),
           if (!widget.showMenuButton) ...[
             const LanguageSwitcher(),
@@ -524,9 +527,8 @@ class _TopBarState extends ConsumerState<_TopBar> {
                     backgroundColor: AppColors.surfaceContainer,
                     child: Text(
                       widget.userInitials,
-                      style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                            color: AppColors.primaryNavy,
-                          ),
+                      style: Theme.of(context).textTheme.labelSmall
+                          ?.copyWith(color: AppColors.primaryNavy),
                     ),
                   ),
                   if (widget.showSearchField) ...[

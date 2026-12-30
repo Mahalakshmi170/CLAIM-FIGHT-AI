@@ -13,6 +13,7 @@ import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../core/widgets/status_pill.dart';
 import '../../../l10n/app_localizations.dart';
+import '../../shared/data/mock_repository.dart';
 import '../data/mock_auth_repository.dart';
 import '../domain/auth_models.dart';
 import 'widgets/auth_page_shell.dart';
@@ -108,10 +109,9 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
 
     setState(() => _isLoading = true);
     final email = ref.read(pendingAuthEmailProvider);
-    final result = await ref.read(authRepositoryProvider).verifyDemoOtp(
-          email: email,
-          otp: otp,
-        );
+    final result = await ref
+        .read(authRepositoryProvider)
+        .verifyDemoOtp(email: email, otp: otp);
     if (!mounted) return;
     setState(() => _isLoading = false);
 
@@ -120,6 +120,9 @@ class _OtpVerificationScreenState extends ConsumerState<OtpVerificationScreen> {
       return;
     }
 
+    ref.read(isAuthenticatedProvider.notifier).signInDemo();
+    ref.invalidate(currentUserProvider);
+    ref.invalidate(accountPreferencesProvider);
     context.go(AppRoutes.onboarding);
   }
 

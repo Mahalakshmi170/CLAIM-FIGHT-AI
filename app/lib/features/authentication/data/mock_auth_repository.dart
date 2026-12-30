@@ -1,9 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 
 import '../domain/auth_models.dart';
-import '../../../core/config/app_config.dart';
 import '../../shared/data/api_repositories.dart';
+import '../../shared/data/mock_repository.dart';
 
 /// In-memory mock authentication repository for Phase 1 frontend testing.
 ///
@@ -96,13 +97,13 @@ class MockAuthRepository implements AuthRepository {
 }
 
 final authRepositoryProvider = Provider<AuthRepository>(
-  (ref) => AppConfig.useMockRepositories
+  (ref) => ref.watch(useMockRepositoriesProvider)
       ? MockAuthRepository()
-      : _ApiAuthRepositoryAdapter(),
+      : _ApiAuthRepositoryAdapter(ref.watch(apiAuthRepositoryProvider)),
 );
 
 class _ApiAuthRepositoryAdapter implements AuthRepository {
-  _ApiAuthRepositoryAdapter() : _repository = ApiAuthRepository();
+  _ApiAuthRepositoryAdapter(this._repository);
 
   final ApiAuthRepository _repository;
 
@@ -117,6 +118,10 @@ class _ApiAuthRepositoryAdapter implements AuthRepository {
       return AuthResult.success(email: email.trim());
     } on DioException catch (error) {
       return AuthResult.failure(authErrorFromDioException(error));
+    } on PlatformException {
+      return const AuthResult.failure(AuthErrorCode.serverError);
+    } on MissingPluginException {
+      return const AuthResult.failure(AuthErrorCode.serverError);
     }
   }
 
@@ -134,8 +139,12 @@ class _ApiAuthRepositoryAdapter implements AuthRepository {
         password: password,
       );
       return AuthResult.success(email: email, fullName: fullName);
-    } catch (_) {
-      return const AuthResult.failure(AuthErrorCode.emailAlreadyExists);
+    } on DioException catch (error) {
+      return AuthResult.failure(authErrorFromDioException(error));
+    } on PlatformException {
+      return const AuthResult.failure(AuthErrorCode.serverError);
+    } on MissingPluginException {
+      return const AuthResult.failure(AuthErrorCode.serverError);
     }
   }
 
@@ -164,6 +173,7 @@ class _ApiAuthRepositoryAdapter implements AuthRepository {
 AuthErrorCode authErrorFromDioException(DioException error) {
   final statusCode = error.response?.statusCode;
   if (statusCode == 401) return AuthErrorCode.invalidCredentials;
+  if (statusCode == 409) return AuthErrorCode.emailAlreadyExists;
   if (statusCode != null) return AuthErrorCode.serverError;
 
   switch (error.type) {
@@ -194,5 +204,5 @@ class PendingEmailController extends Notifier<String> {
 
 final pendingAuthEmailProvider =
     NotifierProvider<PendingEmailController, String>(
-  PendingEmailController.new,
-);
+      PendingEmailController.new,
+    );

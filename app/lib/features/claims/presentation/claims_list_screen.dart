@@ -36,16 +36,19 @@ class _ClaimsListScreenState extends ConsumerState<ClaimsListScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final ta = ref.watch(localeProvider).languageCode == 'ta';
-    final searchQuery =
-        ref.watch(claimSearchProvider).trim().toLowerCase();
-    final claims = ref.watch(claimsListProvider).where((claim) {
-      final matchesQuery = searchQuery.isEmpty ||
+    final searchQuery = ref.watch(claimSearchProvider).trim().toLowerCase();
+    final claimsAsync = ref.watch(claimsListProvider);
+    final allClaims = claimsAsync.asData?.value ?? const <ClaimRecord>[];
+    final claims = allClaims.where((claim) {
+      final matchesQuery =
+          searchQuery.isEmpty ||
           claim.id.toLowerCase().contains(searchQuery) ||
           claim.hospitalName.toLowerCase().contains(searchQuery) ||
           claim.insurerName.toLowerCase().contains(searchQuery) ||
           claim.policyName.toLowerCase().contains(searchQuery) ||
           claim.policyNumber.toLowerCase().contains(searchQuery);
-      final matchesStatus = _status == 'all' ||
+      final matchesStatus =
+          _status == 'all' ||
           (_status == 'rejected' && claim.status == ClaimStatus.rejected) ||
           (_status == 'draft' && claim.status == ClaimStatus.draft);
       return matchesQuery && matchesStatus;
@@ -55,7 +58,9 @@ class _ClaimsListScreenState extends ConsumerState<ClaimsListScreen> {
       padding: const EdgeInsets.all(24),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTokens.maxContentWidth),
+          constraints: const BoxConstraints(
+            maxWidth: AppTokens.maxContentWidth,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -94,11 +99,21 @@ class _ClaimsListScreenState extends ConsumerState<ClaimsListScreen> {
                       ),
                     ),
                     items: [
-                      DropdownMenuItem(value: 'all', child: Text(ta ? 'அனைத்தும்' : 'All')),
-                      DropdownMenuItem(value: 'rejected', child: Text(l10n.statusRejected)),
-                      DropdownMenuItem(value: 'draft', child: Text(l10n.statusDraft)),
+                      DropdownMenuItem(
+                        value: 'all',
+                        child: Text(ta ? 'அனைத்தும்' : 'All'),
+                      ),
+                      DropdownMenuItem(
+                        value: 'rejected',
+                        child: Text(l10n.statusRejected),
+                      ),
+                      DropdownMenuItem(
+                        value: 'draft',
+                        child: Text(l10n.statusDraft),
+                      ),
                     ],
-                    onChanged: (value) => setState(() => _status = value ?? 'all'),
+                    onChanged: (value) =>
+                        setState(() => _status = value ?? 'all'),
                   );
                   if (constraints.maxWidth < 600) {
                     return Column(
@@ -115,10 +130,26 @@ class _ClaimsListScreenState extends ConsumerState<ClaimsListScreen> {
                 },
               ),
               const SizedBox(height: 16),
-              if (claims.isEmpty)
+              if (claimsAsync.isLoading && allClaims.isEmpty)
+                const Center(child: CircularProgressIndicator())
+              else if (claimsAsync.hasError && allClaims.isEmpty)
+                AppCard(
+                  child: Text(
+                    'Unable to load claims: ${claimsAsync.error}',
+                    style: Theme.of(context).textTheme.bodyMedium
+                        ?.copyWith(color: AppColors.error),
+                  ),
+                )
+              else if (claims.isEmpty)
                 AppCard(
                   child: Center(
-                    child: Text(ta ? 'கோரிக்கைகள் கிடைக்கவில்லை.' : 'No claims match your filters.'),
+                    child: Text(
+                      ta
+                          ? 'கோரிக்கைகள் கிடைக்கவில்லை.'
+                          : allClaims.isEmpty
+                          ? 'No claims yet. Create a claim to get started.'
+                          : 'No claims match your filters.',
+                    ),
                   ),
                 )
               else
@@ -134,13 +165,13 @@ class _ClaimsListScreenState extends ConsumerState<ClaimsListScreen> {
   }
 }
 
-class _ClaimListCard extends StatelessWidget {
+class _ClaimListCard extends ConsumerWidget {
   const _ClaimListCard({required this.claim});
 
   final ClaimRecord claim;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final isRejected = claim.status == ClaimStatus.rejected;
 
@@ -155,13 +186,16 @@ class _ClaimListCard extends StatelessWidget {
               Text(claim.id, style: Theme.of(context).textTheme.labelLarge),
               ProvenanceBadge(provenance: claim.provenance),
               StatusPill(
-                label: isRejected ? l10n.statusRejected : l10n.statusDraft,
-                tone: isRejected ? StatusPillTone.error : StatusPillTone.neutral,
+                label: claim.status.displayLabel,
+                tone: isRejected ? StatusPillTone.error : StatusPillTone.info,
               ),
             ],
           ),
           const SizedBox(height: 8),
-          Text(claim.hospitalName, style: Theme.of(context).textTheme.titleMedium),
+          Text(
+            claim.hospitalName,
+            style: Theme.of(context).textTheme.titleMedium,
+          ),
           const SizedBox(height: 4),
           Text(
             '${l10n.claimedAmountLabel}: ${AppFormatters.currency(claim.claimedAmount)}',
@@ -173,11 +207,17 @@ class _ClaimListCard extends StatelessWidget {
             runSpacing: 10,
             children: [
               OutlinedButton(
-                onPressed: () => context.go(AppRoutes.analysisOverview(claim.id)),
+                onPressed: () {
+                  ref.read(activeClaimIdProvider.notifier).select(claim.id);
+                  context.go(AppRoutes.analysisOverview(claim.id));
+                },
                 child: Text(l10n.actionViewAnalysis),
               ),
               ElevatedButton(
-                onPressed: () => context.go(AppRoutes.claimDetail(claim.id)),
+                onPressed: () {
+                  ref.read(activeClaimIdProvider.notifier).select(claim.id);
+                  context.go(AppRoutes.claimDetail(claim.id));
+                },
                 child: Text(l10n.actionOpenClaim),
               ),
             ],

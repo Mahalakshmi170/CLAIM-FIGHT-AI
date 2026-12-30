@@ -10,6 +10,7 @@ import '../../../core/utils/validators.dart';
 import '../../../core/widgets/app_card.dart';
 import '../../../l10n/app_localizations.dart';
 import '../data/mock_auth_repository.dart';
+import '../domain/auth_models.dart';
 import 'widgets/auth_page_shell.dart';
 
 /// S03 — Registration Screen (responsive 2-column form on desktop, 1-column on mobile).
@@ -56,7 +57,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     }
 
     setState(() => _isLoading = true);
-    final result = await ref.read(authRepositoryProvider).register(
+    final result = await ref
+        .read(authRepositoryProvider)
+        .register(
           fullName: _nameController.text,
           email: _emailController.text,
           phone: _phoneController.text,
@@ -66,9 +69,13 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
     setState(() => _isLoading = false);
 
     if (!result.isSuccess) {
+      final l10n = AppLocalizations.of(context);
       setState(
-        () => _errorMessage =
-            AppLocalizations.of(context).registerErrorEmailExists,
+        () => _errorMessage = switch (result.errorCode) {
+          AuthErrorCode.emailAlreadyExists => l10n.registerErrorEmailExists,
+          AuthErrorCode.backendConnectionFailure => l10n.loginErrorConnection,
+          _ => l10n.loginErrorServer,
+        },
       );
       return;
     }
@@ -117,8 +124,9 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
                     color: AppColors.errorContainer,
-                    borderRadius:
-                        BorderRadius.circular(AppTokens.radiusDefault),
+                    borderRadius: BorderRadius.circular(
+                      AppTokens.radiusDefault,
+                    ),
                     border: Border.all(
                       color: AppColors.error.withValues(alpha: 0.3),
                     ),
@@ -149,9 +157,7 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                 child: TextFormField(
                   controller: _nameController,
                   textInputAction: TextInputAction.next,
-                  decoration: InputDecoration(
-                    hintText: l10n.fieldFullNameHint,
-                  ),
+                  decoration: InputDecoration(hintText: l10n.fieldFullNameHint),
                   validator: (v) =>
                       (v?.trim().isEmpty ?? true) ? l10n.valRequired : null,
                 ),
@@ -239,9 +245,8 @@ class _RegisterScreenState extends ConsumerState<RegisterScreen> {
                     decoration: InputDecoration(
                       hintText: l10n.fieldConfirmPasswordHint,
                       suffixIcon: IconButton(
-                        onPressed: () => setState(
-                          () => _obscureConfirm = !_obscureConfirm,
-                        ),
+                        onPressed: () =>
+                            setState(() => _obscureConfirm = !_obscureConfirm),
                         icon: Icon(
                           _obscureConfirm
                               ? Icons.visibility_outlined
@@ -340,9 +345,8 @@ class _LabeledField extends StatelessWidget {
       children: [
         Text(
           label,
-          style: Theme.of(context).textTheme.labelMedium?.copyWith(
-                color: AppColors.primaryNavy,
-              ),
+          style: Theme.of(context).textTheme.labelMedium
+              ?.copyWith(color: AppColors.primaryNavy),
         ),
         const SizedBox(height: 6),
         child,
@@ -365,13 +369,7 @@ class _ResponsivePair extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (isMobile) {
-      return Column(
-        children: [
-          left,
-          const SizedBox(height: 16),
-          right,
-        ],
-      );
+      return Column(children: [left, const SizedBox(height: 16), right]);
     }
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,

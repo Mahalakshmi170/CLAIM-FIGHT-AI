@@ -2,10 +2,9 @@ import 'package:dio/dio.dart';
 
 import '../config/app_config.dart';
 
-/// Pre-configured Dio HTTP client skeleton ready for Phase 2 FastAPI integration.
+/// Pre-configured Dio client for authenticated FastAPI requests.
 ///
-/// Phase 1 uses mock repositories exclusively; no live backend requests are
-/// issued while [AppConfig.useMockRepositories] is true.
+/// Mock repositories do not use this client.
 Dio createApiClient({
   Future<String?> Function()? tokenProvider,
   void Function(int statusCode)? onUnauthorized,

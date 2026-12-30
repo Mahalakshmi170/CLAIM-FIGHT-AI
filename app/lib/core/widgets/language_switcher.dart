@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:dio/dio.dart';
 
 import '../../features/shared/data/mock_repository.dart';
 import '../../l10n/app_localizations.dart';
@@ -16,6 +17,39 @@ class LanguageSwitcher extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final isEnglish = locale.languageCode == 'en';
 
+    Future<void> setLanguage(String language) async {
+      try {
+        await ref.read(accountPreferencesProvider.future);
+        await ref
+            .read(accountPreferencesProvider.notifier)
+            .savePreferences(language: language);
+      } on DioException {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                locale.languageCode == 'ta'
+                    ? 'மொழி விருப்பத்தைச் சேமிக்க முடியவில்லை'
+                    : 'Could not save language preference',
+              ),
+            ),
+          );
+        }
+      } on FormatException {
+        if (context.mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(
+                locale.languageCode == 'ta'
+                    ? 'மொழி விருப்பத்தைச் சேமிக்க முடியவில்லை'
+                    : 'Could not save language preference',
+              ),
+            ),
+          );
+        }
+      }
+    }
+
     return Container(
       padding: const EdgeInsets.all(2),
       decoration: BoxDecoration(
@@ -29,16 +63,12 @@ class LanguageSwitcher extends ConsumerWidget {
           _SegmentButton(
             label: l10n.langEnglish,
             selected: isEnglish,
-            onTap: () => ref
-                .read(localeProvider.notifier)
-                .setLocale(const Locale('en')),
+            onTap: () => setLanguage('en'),
           ),
           _SegmentButton(
             label: l10n.langTamil,
             selected: !isEnglish,
-            onTap: () => ref
-                .read(localeProvider.notifier)
-                .setLocale(const Locale('ta')),
+            onTap: () => setLanguage('ta'),
           ),
         ],
       ),
@@ -69,18 +99,16 @@ class _SegmentButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: selected ? AppColors.surface : Colors.transparent,
           borderRadius: BorderRadius.circular(6),
-          border: selected
-              ? Border.all(color: AppColors.outlineVariant)
-              : null,
+          border: selected ? Border.all(color: AppColors.outlineVariant) : null,
         ),
         child: Text(
           label,
           style: Theme.of(context).textTheme.labelSmall?.copyWith(
-                color: selected
-                    ? AppColors.primaryNavy
-                    : AppColors.onSurfaceVariant,
-                fontSize: 12,
-              ),
+            color: selected
+                ? AppColors.primaryNavy
+                : AppColors.onSurfaceVariant,
+            fontSize: 12,
+          ),
         ),
       ),
     );

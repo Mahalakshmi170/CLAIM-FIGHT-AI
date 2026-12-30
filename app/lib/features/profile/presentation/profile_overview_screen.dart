@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../core/router/app_routes.dart';
@@ -124,8 +125,43 @@ class ProfileOverviewScreen extends ConsumerWidget {
                     ),
                   ),
                   ElevatedButton.icon(
-                    onPressed: () {
+                    onPressed: () async {
+                      if (!ref.read(useMockRepositoriesProvider)) {
+                        try {
+                          await ref.read(apiAuthRepositoryProvider).logout();
+                        } on PlatformException {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  ta
+                                      ? 'வெளியேற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'
+                                      : 'Unable to sign out securely. Please try again.',
+                                ),
+                              ),
+                            );
+                          }
+                          return;
+                        } on MissingPluginException {
+                          if (context.mounted) {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(
+                                  ta
+                                      ? 'வெளியேற முடியவில்லை. மீண்டும் முயற்சிக்கவும்.'
+                                      : 'Unable to sign out securely. Please try again.',
+                                ),
+                              ),
+                            );
+                          }
+                          return;
+                        }
+                      }
+                      if (!context.mounted) return;
                       ref.read(isAuthenticatedProvider.notifier).signOut();
+                      ref.invalidate(currentUserProvider);
+                      ref.invalidate(accountPreferencesProvider);
+                      ref.invalidate(notificationsProvider);
                       context.go(AppRoutes.welcome);
                     },
                     icon: const Icon(Icons.logout),
