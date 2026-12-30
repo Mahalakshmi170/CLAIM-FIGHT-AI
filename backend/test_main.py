@@ -1,3 +1,5 @@
+import secrets
+
 from fastapi.testclient import TestClient
 
 from main import app
@@ -10,6 +12,37 @@ def test_health():
     response = client.get("/health")
     assert response.status_code == 200
     assert response.json()["status"] == "ok"
+
+
+def test_authenticated_user_profile():
+    email = f"auth-me-{secrets.token_hex(8)}@example.in"
+    full_name = "Auth Me Test User"
+    register = client.post(
+        "/auth/register",
+        json={
+            "email": email,
+            "password": "Claim@2026",
+            "full_name": full_name,
+        },
+    )
+    assert register.status_code == 200
+    token = register.json()["access_token"]
+
+    unauthorized = client.get("/auth/me")
+    assert unauthorized.status_code == 401
+
+    response = client.get(
+        "/auth/me",
+        headers={"Authorization": f"Bearer {token}"},
+    )
+    assert response.status_code == 200
+    profile = response.json()
+    assert set(profile) == {"id", "email", "full_name", "role", "created_at"}
+    assert profile["id"] == register.json()["user_id"]
+    assert profile["email"] == email
+    assert profile["full_name"] == full_name
+    assert profile["role"] == "policyholder"
+    assert profile["created_at"]
 
 
 def test_register_login_and_claim_isolation():

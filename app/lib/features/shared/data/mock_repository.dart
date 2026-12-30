@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../core/config/app_config.dart';
 import '../../../core/demo/demo_seed_data.dart';
 import '../domain/models.dart';
 import 'api_repositories.dart';
@@ -145,9 +146,12 @@ final activeClaimProvider = Provider<ClaimRecord?>((ref) {
   return ref.watch(claimFightRepositoryProvider).getClaimById(id);
 });
 
-final currentUserProvider = Provider<UserProfile>(
-  (ref) => ref.watch(claimFightRepositoryProvider).getCurrentUser(),
-);
+final currentUserProvider = FutureProvider<UserProfile>((ref) async {
+  if (AppConfig.useMockRepositories) {
+    return const MockClaimFightRepository().getCurrentUser();
+  }
+  return ApiAuthRepository().getCurrentUser();
+});
 
 final notificationsProvider = Provider<List<AppNotificationItem>>(
   (ref) => ref.watch(claimFightRepositoryProvider).getNotifications(),

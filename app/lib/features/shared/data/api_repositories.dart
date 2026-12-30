@@ -50,6 +50,31 @@ class ApiAuthRepository {
   Future<void> logout() => _tokenStore.clear();
 
   Future<String?> getToken() => _tokenStore.getToken();
+
+  Future<UserProfile> getCurrentUser() async {
+    final response = await _dio.get('/auth/me');
+    final data = Map<String, dynamic>.from(response.data as Map);
+    final id = data['id'] as String;
+    final fullName = data['full_name'] as String;
+    final email = data['email'] as String;
+
+    final nameParts = fullName.trim().split(RegExp(r'\s+'));
+    final initials = nameParts
+        .where((part) => part.isNotEmpty)
+        .take(2)
+        .map((part) => part[0].toUpperCase())
+        .join();
+
+    return UserProfile(
+      id: id,
+      fullName: fullName,
+      email: email,
+      phone: 'Not available',
+      cityState: 'Not available',
+      initials: initials,
+      isDemoUser: false,
+    );
+  }
 }
 
 class ApiClaimRepository {

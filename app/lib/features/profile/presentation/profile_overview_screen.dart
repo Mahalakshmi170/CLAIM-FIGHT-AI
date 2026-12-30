@@ -20,14 +20,43 @@ class ProfileOverviewScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
     final locale = ref.watch(localeProvider);
-    final user = ref.watch(currentUserProvider);
+    final userAsync = ref.watch(currentUserProvider);
     final ta = locale.languageCode == 'ta';
+    final initials = userAsync.when(
+      data: (user) => user.initials,
+      loading: () => '',
+      error: (error, stackTrace) => '',
+    );
+    final fullName = userAsync.when(
+      data: (user) => user.fullName,
+      loading: () => ta ? 'ஏற்றுகிறது...' : 'Loading...',
+      error: (error, stackTrace) =>
+          ta ? 'சுயவிவரத்தை ஏற்ற முடியவில்லை' : 'Unable to load profile',
+    );
+    final email = userAsync.when(
+      data: (user) => user.email,
+      loading: () => 'Not available',
+      error: (error, stackTrace) => 'Not available',
+    );
+    final phone = userAsync.when(
+      data: (user) => user.phone.trim().isEmpty ? 'Not available' : user.phone,
+      loading: () => 'Not available',
+      error: (error, stackTrace) => 'Not available',
+    );
+    final cityState = userAsync.when(
+      data: (user) =>
+          user.cityState.trim().isEmpty ? 'Not available' : user.cityState,
+      loading: () => 'Not available',
+      error: (error, stackTrace) => 'Not available',
+    );
 
     return SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Center(
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: AppTokens.maxContentWidth),
+          constraints: const BoxConstraints(
+            maxWidth: AppTokens.maxContentWidth,
+          ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -44,8 +73,9 @@ class ProfileOverviewScreen extends ConsumerWidget {
                       radius: 36,
                       backgroundColor: AppColors.primaryContainer,
                       child: Text(
-                        user.initials,
-                        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
+                        initials,
+                        style: Theme.of(context).textTheme.headlineSmall
+                            ?.copyWith(
                               color: AppColors.primaryNavy,
                               fontWeight: FontWeight.w700,
                             ),
@@ -56,15 +86,20 @@ class ProfileOverviewScreen extends ConsumerWidget {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(user.fullName, style: Theme.of(context).textTheme.headlineSmall),
+                          Text(
+                            fullName,
+                            style: Theme.of(context).textTheme.headlineSmall,
+                          ),
                           const SizedBox(height: 6),
-                          Text(user.email),
+                          Text(email),
                           const SizedBox(height: 4),
-                          Text(user.phone),
+                          Text(phone),
                           const SizedBox(height: 4),
-                          Text(user.cityState),
+                          Text(cityState),
                           const SizedBox(height: 10),
-                          const ProvenanceBadge(provenance: DataProvenance.syntheticDemo),
+                          const ProvenanceBadge(
+                            provenance: DataProvenance.syntheticDemo,
+                          ),
                         ],
                       ),
                     ),
@@ -84,7 +119,9 @@ class ProfileOverviewScreen extends ConsumerWidget {
                   OutlinedButton.icon(
                     onPressed: () => context.go(AppRoutes.accountPrivacy),
                     icon: const Icon(Icons.shield_outlined),
-                    label: Text(ta ? 'தனியுரிமை & பாதுகாப்பு' : 'Privacy & Security'),
+                    label: Text(
+                      ta ? 'தனியுரிமை & பாதுகாப்பு' : 'Privacy & Security',
+                    ),
                   ),
                   ElevatedButton.icon(
                     onPressed: () {

@@ -52,7 +52,17 @@ class AdaptiveScaffold extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final activeClaimId = ref.watch(activeClaimIdProvider);
     final unreadCount = ref.watch(unreadNotificationCountProvider);
-    final user = ref.watch(currentUserProvider);
+    final userAsync = ref.watch(currentUserProvider);
+    final userInitials = userAsync.when(
+      data: (user) => user.initials,
+      loading: () => '',
+      error: (error, stackTrace) => '',
+    );
+    final userName = userAsync.when(
+      data: (user) => user.fullName,
+      loading: () => '',
+      error: (error, stackTrace) => '',
+    );
     final sizeClass = Breakpoints.of(context);
 
     final navItems = [
@@ -105,8 +115,8 @@ class AdaptiveScaffold extends ConsumerWidget {
     ];
 
     final topBar = _TopBar(
-      userInitials: user.initials,
-      userName: user.fullName,
+      userInitials: userInitials,
+      userName: userName,
       unreadCount: unreadCount,
       showMenuButton: sizeClass == ScreenSizeClass.mobile,
       showSearchField: sizeClass == ScreenSizeClass.desktop,

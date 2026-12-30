@@ -247,6 +247,20 @@ def login(request: LoginRequest, db=Depends(get_db)):
     return {"access_token": create_token(row["id"]), "user_id": row["id"]}
 
 
+@app.get("/auth/me")
+def get_current_user_profile(
+    user_id: str = Depends(current_user),
+    db=Depends(get_db),
+):
+    row = db.execute(
+        "SELECT id, email, full_name, role, created_at FROM users WHERE id = ?",
+        (user_id,),
+    ).fetchone()
+    if row is None:
+        raise HTTPException(status_code=404, detail="User not found")
+    return dict(row)
+
+
 @app.post("/claims")
 def create_claim(
     request: ClaimRequest,

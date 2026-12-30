@@ -26,7 +26,12 @@ class DashboardScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = AppLocalizations.of(context);
-    final user = ref.watch(currentUserProvider);
+    final userAsync = ref.watch(currentUserProvider);
+    final userName = userAsync.when(
+      data: (user) => user.fullName,
+      loading: () => '',
+      error: (error, stackTrace) => '',
+    );
     final claims = ref.watch(claimsListProvider);
     final primaryClaim = claims.first;
     final sizeClass = Breakpoints.of(context);
@@ -46,7 +51,9 @@ class DashboardScreen extends ConsumerWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               PageHeader(
-                title: '${l10n.navDashboard} — ${user.fullName}',
+                title: userName.isEmpty
+                    ? l10n.navDashboard
+                    : '${l10n.navDashboard} — $userName',
                 subtitle: l10n.assistanceOnlyShort,
                 trailing: ElevatedButton.icon(
                   onPressed: () => context.go(AppRoutes.newClaimIntro),
