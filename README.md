@@ -55,12 +55,17 @@ is not implemented.
 ### Backend
 - Python
 - FastAPI
-- SQLite
+- PostgreSQL (Supabase)
+- Supabase Storage for private claim documents
 
 ### Development Tools
 - Visual Studio Code
 - Git
 - GitHub
+
+### Hosting
+- Firebase Hosting (Flutter Web)
+- Render (FastAPI)
 
 ## 🏗️ System Architecture
 
@@ -68,7 +73,7 @@ The application follows a frontend-backend architecture.
 
 1. Flutter provides the user interface.
 2. FastAPI handles backend requests and application logic.
-3. SQLite stores application data.
+3. PostgreSQL stores application data; SQLite remains available for local development.
 4. Document analysis processes uploaded claim documents.
 5. The appeal preparation module generates structured draft content.
 
@@ -129,33 +134,63 @@ not enable cleartext traffic.
 Release artifacts require a privately managed release signing key; the project
 does not sign release builds with the debug key.
 
-### Production configuration
+### Production deployment
 
-The backend's development-only signing secret is not suitable for deployment.
-Set `APP_ENV=production`, a randomly generated `JWT_SECRET` of at least 32
-characters, and a comma-separated `ALLOWED_ORIGINS` list containing only
-explicit HTTPS origins. Production startup rejects missing or local origins
-and a missing/default/short secret. Configure `DATABASE_URL` and
-`DOCUMENT_STORAGE` to persistent deployment paths as well. Keep secrets
-outside source control and persist/backup the database and uploaded files.
+The repository includes a Render Blueprint in `render.yaml`. It uses
+`backend/` as the service root, installs `backend/requirements.txt`, runs
+Uvicorn on Render's `$PORT`, checks `/health`, and disables automatic deploys.
+The Blueprint marks credentials and origin configuration as manual values;
+enter them in Render's protected environment settings, not in this file or Git.
 
-PowerShell example (replace the sample origin with the deployed Flutter web
-origin and provide a privately generated secret):
+Set these Render environment variables before starting the service:
+
+- `APP_ENV`: `production` (set by the Blueprint).
+- `DATABASE_URL`: Supabase PostgreSQL connection string.
+- `SUPABASE_URL` and `SUPABASE_SECRET_KEY`: Supabase project URL and server-only
+  secret key. Never put the secret key in Flutter or source control.
+- `JWT_SECRET`: privately generated random value of at least 32 characters.
+- `ALLOWED_ORIGINS`: comma-separated, explicit HTTPS origins for the deployed
+  Flutter site; do not include localhost or `*`.
+
+Supabase Storage uses the `claim-documents` bucket by default; create that
+private bucket before handling documents. `SUPABASE_STORAGE_BUCKET` can override
+the bucket name if configured in the backend environment. Back up PostgreSQL
+using the database provider's supported backup process.
+
+After creating the Render service and obtaining its HTTPS URL, build Flutter
+with that URL (do not use the local default in a deployed build), then deploy
+Hosting from the `app/` directory:
 
 ```powershell
-$env:APP_ENV = "production"
-$env:JWT_SECRET = "<random-secret-of-at-least-32-characters>"
-$env:ALLOWED_ORIGINS = "https://claims.example.com"
-$env:DATABASE_URL = "sqlite:///C:/claim-fight-data/claim_fight.db"
-$env:DOCUMENT_STORAGE = "C:/claim-fight-data/documents"
-Set-Location backend
-python -m uvicorn main:app --host 0.0.0.0 --port 8000
+Set-Location C:\Users\Mahalakshmi\Desktop\claim_fight_ai\app
+flutter pub get
+flutter analyze
+flutter test
+$apiUrl = Read-Host "Enter the HTTPS URL shown by Render"
+if ($apiUrl -notmatch '^https://[^/]+/?$') { throw "Enter the Render HTTPS origin without a path." }
+$apiUrl = $apiUrl.TrimEnd('/')
+flutter build web --release "--dart-define=API_BASE_URL=$apiUrl"
+firebase.cmd deploy --only hosting --project claim-fight-ai-e1186
 ```
 
-The API currently issues one-hour HMAC-signed bearer tokens; it does not use a
-third-party OAuth or identity provider. Registration's displayed OTP is a
-fixed demo code and is not delivered by SMS or email. Replace that demo
-verification flow before real-world deployment.
+In Render, create the service from the repository's Blueprint and enter the
+secret values privately when prompted. Before the first deploy, set
+`ALLOWED_ORIGINS` to the exact HTTPS origin shown by Firebase Hosting (no
+trailing path). If the Firebase site does not exist yet, confirm its domain in
+the Firebase console first. After Render provides its HTTPS URL, run the
+commands above, then test browser API calls. If the Firebase CLI asks for
+authentication, run `firebase.cmd login` and finish the browser sign-in before
+retrying the deploy command.
+The local `.firebaserc` currently selects `claim-fight-ai-e1186`; verify that
+this is the Firebase project you intend to use and that the CLI is authenticated
+before running the deploy command. The deploy command is provided for the
+operator; this assistant has not deployed or changed any cloud resource.
+
+The API uses its own one-hour HMAC-signed bearer tokens; it is not integrated
+with Firebase Authentication. Registration currently has a fixed demo OTP
+that is not delivered by SMS or email, and password reset is unavailable.
+Complete and test real account-verification and recovery flows before
+production use with real users or claim documents.
 
 ## 🔐 Privacy and Data Protection
 
