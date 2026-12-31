@@ -288,7 +288,7 @@ def test_register_login_and_claim_isolation():
 
 
 def test_duplicate_registration_does_not_block_login():
-    email = "duplicate-login@example.in"
+    email = f"duplicate-login-{secrets.token_hex(8)}@example.in"
     payload = {
         "email": email,
         "password": "Claim@2026",

@@ -16,19 +16,42 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from pypdf import PdfReader
 from pypdf.errors import PdfReadError
+from dotenv import load_dotenv
+
+try:
+    from .supabase_storage import upload_object, download_object, delete_object, SupabaseStorageError
+except ImportError:
+    from supabase_storage import upload_object, download_object, delete_object, SupabaseStorageError
 
 BASE_DIR = Path(__file__).resolve().parent
+load_dotenv(BASE_DIR / ".env")
 DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{BASE_DIR / 'claim_fight.db'}")
-DB_PATH = Path(DATABASE_URL.removeprefix("sqlite:///"))
+IS_POSTGRES = DATABASE_URL.startswith(("postgresql://", "postgres://"))
+DB_PATH = (
+    None
+    if IS_POSTGRES
+    else Path(DATABASE_URL.removeprefix("sqlite:///"))
+)
+
+try:
+    from .database import connect_postgres
+except ImportError:
+    from database import connect_postgres
+
 APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
 if APP_ENV not in {"development", "test", "production"}:
     raise RuntimeError("APP_ENV must be development, test, or production.")
 _DEFAULT_JWT_SECRET = "development-only-change-me"
 _configured_jwt_secret = os.getenv("JWT_SECRET")
 if APP_ENV == "production":
-    if not os.getenv("DATABASE_URL") or not os.getenv("DOCUMENT_STORAGE"):
+    if (
+        not os.getenv("DATABASE_URL")
+        or not IS_POSTGRES
+        or not os.getenv("SUPABASE_URL")
+        or not os.getenv("SUPABASE_SECRET_KEY", "").startswith("sb_secret_")
+    ):
         raise RuntimeError(
-            "Production requires explicit persistent DATABASE_URL and DOCUMENT_STORAGE paths."
+            "Production requires PostgreSQL DATABASE_URL and valid Supabase Storage configuration."
         )
     if (
         not _configured_jwt_secret
@@ -81,8 +104,12 @@ app.add_middleware(
 
 
 def get_db():
-    connection = sqlite3.connect(DB_PATH, check_same_thread=False)
-    connection.row_factory = sqlite3.Row
+    if IS_POSTGRES:
+        connection = connect_postgres(DATABASE_URL)
+    else:
+        connection = sqlite3.connect(DB_PATH, check_same_thread=False)
+        connection.row_factory = sqlite3.Row
+
     try:
         yield connection
     finally:
@@ -151,7 +178,7 @@ def _record_claim_event(
     return event_id
 
 
-def init_db():
+def _init_sqlite_db():
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     with sqlite3.connect(DB_PATH) as connection:
         connection.executescript(
@@ -289,6 +316,118 @@ def init_db():
             "CREATE INDEX IF NOT EXISTS idx_notifications_owner_created "
             "ON notifications(owner_id, created_at)"
         )
+
+
+def _init_postgres_db():
+    connection = connect_postgres(DATABASE_URL)
+
+    statements = [
+        """CREATE TABLE IF NOT EXISTS users (
+            id TEXT PRIMARY KEY,
+            email TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL,
+            full_name TEXT NOT NULL,
+            role TEXT NOT NULL DEFAULT 'policyholder',
+            created_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS claims (
+            id TEXT PRIMARY KEY,
+            owner_id TEXT NOT NULL REFERENCES users(id),
+            hospital_name TEXT,
+            insurer_name TEXT,
+            policy_number TEXT,
+            claimed_amount INTEGER NOT NULL DEFAULT 0,
+            approved_amount INTEGER NOT NULL DEFAULT 0,
+            status TEXT NOT NULL,
+            rejection_summary TEXT,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS documents (
+            id TEXT PRIMARY KEY,
+            claim_id TEXT NOT NULL REFERENCES claims(id),
+            owner_id TEXT NOT NULL REFERENCES users(id),
+            name TEXT NOT NULL,
+            category TEXT NOT NULL,
+            size_bytes INTEGER NOT NULL,
+            status TEXT NOT NULL,
+            created_at TEXT NOT NULL,
+            storage_path TEXT,
+            extracted_text TEXT,
+            extraction_status TEXT NOT NULL DEFAULT 'unknown'
+        )""",
+        """CREATE TABLE IF NOT EXISTS appeal_drafts (
+            id TEXT PRIMARY KEY,
+            claim_id TEXT NOT NULL REFERENCES claims(id),
+            owner_id TEXT NOT NULL REFERENCES users(id),
+            content TEXT NOT NULL,
+            approved INTEGER NOT NULL DEFAULT 0,
+            created_at TEXT NOT NULL,
+            updated_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS claim_events (
+            id TEXT PRIMARY KEY,
+            claim_id TEXT NOT NULL REFERENCES claims(id),
+            owner_id TEXT NOT NULL REFERENCES users(id),
+            title TEXT NOT NULL,
+            detail TEXT,
+            created_at TEXT NOT NULL,
+            event_type TEXT NOT NULL DEFAULT 'activity',
+            status TEXT
+        )""",
+        """CREATE TABLE IF NOT EXISTS claim_submissions (
+            id TEXT PRIMARY KEY,
+            claim_id TEXT NOT NULL REFERENCES claims(id),
+            owner_id TEXT NOT NULL REFERENCES users(id),
+            submitted_at TEXT NOT NULL,
+            submission_method TEXT NOT NULL,
+            insurer_name TEXT NOT NULL,
+            reference_number TEXT,
+            created_at TEXT NOT NULL
+        )""",
+        """CREATE TABLE IF NOT EXISTS notifications (
+            id TEXT PRIMARY KEY,
+            owner_id TEXT NOT NULL REFERENCES users(id),
+            claim_id TEXT REFERENCES claims(id),
+            event_id TEXT REFERENCES claim_events(id),
+            title TEXT NOT NULL,
+            detail TEXT NOT NULL DEFAULT '',
+            created_at TEXT NOT NULL,
+            is_read INTEGER NOT NULL DEFAULT 0
+        )""",
+        """CREATE TABLE IF NOT EXISTS user_preferences (
+            owner_id TEXT PRIMARY KEY REFERENCES users(id),
+            email_notifications INTEGER NOT NULL DEFAULT 1,
+            app_notifications INTEGER NOT NULL DEFAULT 1,
+            language TEXT NOT NULL DEFAULT 'en',
+            updated_at TEXT NOT NULL
+        )""",
+        "ALTER TABLE claim_events ADD COLUMN IF NOT EXISTS event_type TEXT NOT NULL DEFAULT 'activity'",
+        "ALTER TABLE claim_events ADD COLUMN IF NOT EXISTS status TEXT",
+        "ALTER TABLE documents ADD COLUMN IF NOT EXISTS storage_path TEXT",
+        "ALTER TABLE documents ADD COLUMN IF NOT EXISTS extracted_text TEXT",
+        "ALTER TABLE documents ADD COLUMN IF NOT EXISTS extraction_status TEXT NOT NULL DEFAULT 'unknown'",
+        "CREATE INDEX IF NOT EXISTS idx_claim_events_owner_claim_created ON claim_events(owner_id, claim_id, created_at)",
+        "CREATE INDEX IF NOT EXISTS idx_claim_submissions_owner_claim ON claim_submissions(owner_id, claim_id, submitted_at)",
+        "CREATE INDEX IF NOT EXISTS idx_notifications_owner_created ON notifications(owner_id, created_at)",
+    ]
+
+    try:
+        for statement in statements:
+            connection.execute(statement)
+        connection.commit()
+    except Exception:
+        connection.close()
+        raise
+
+    connection.close()
+
+
+def init_db():
+    if IS_POSTGRES:
+        _init_postgres_db()
+    else:
+        _init_sqlite_db()
 
 
 init_db()
@@ -650,10 +789,25 @@ async def upload_document(
     if suffix == ".png" and not content.startswith(b"\x89PNG\r\n\x1a\n"):
         raise HTTPException(status_code=400, detail="Invalid PNG signature")
     document_id = f"DOC-{secrets.token_hex(8)}"
-    owner_dir = DOCUMENT_STORAGE / owner_id
-    owner_dir.mkdir(parents=True, exist_ok=True)
-    storage_path = owner_dir / f"{document_id}{suffix}"
-    storage_path.write_bytes(content)
+    if IS_POSTGRES:
+        object_path = f"{owner_id}/{claim_id}/{document_id}{suffix}"
+        try:
+            upload_object(
+                object_path,
+                content,
+                file.content_type or "application/octet-stream",
+            )
+        except SupabaseStorageError as error:
+            raise HTTPException(
+                status_code=502,
+                detail="Document cloud storage upload failed.",
+            ) from error
+        storage_path = f"supabase://{object_path}"
+    else:
+        owner_dir = DOCUMENT_STORAGE / owner_id
+        owner_dir.mkdir(parents=True, exist_ok=True)
+        storage_path = owner_dir / f"{document_id}{suffix}"
+        storage_path.write_bytes(content)
     db.execute(
         "INSERT INTO documents "
         "(id, claim_id, owner_id, name, category, size_bytes, status, created_at, "
@@ -723,6 +877,19 @@ def document_content(
     storage_path = row["storage_path"] if "storage_path" in row.keys() else None
     if not storage_path:
         raise HTTPException(status_code=404, detail="Stored document unavailable")
+    if str(storage_path).startswith("supabase://"):
+        object_path = str(storage_path)[len("supabase://"):]
+        try:
+            content = download_object(object_path)
+        except SupabaseStorageError as error:
+            raise HTTPException(
+                status_code=502,
+                detail="Cloud document download failed.",
+            ) from error
+        filename = row["name"] or "document"
+        mime_type = mimetypes.guess_type(filename)[0] or "application/octet-stream"
+        return Response(content=content, media_type=mime_type)
+
     path = Path(storage_path)
     if not path.is_file():
         raise HTTPException(status_code=404, detail="Stored document unavailable")
@@ -746,12 +913,24 @@ def delete_document(
     if row is None:
         raise HTTPException(status_code=404, detail="Document not found")
     storage_path = row["storage_path"] if "storage_path" in row.keys() else None
-    result = db.execute(
+
+    if storage_path and str(storage_path).startswith("supabase://"):
+        object_path = str(storage_path)[len("supabase://"):]
+        try:
+            delete_object(object_path)
+        except SupabaseStorageError as error:
+            raise HTTPException(
+                status_code=502,
+                detail="Cloud document deletion failed.",
+            ) from error
+
+    db.execute(
         "DELETE FROM documents WHERE id = ? AND claim_id = ? AND owner_id = ?",
         (document_id, claim_id, owner_id),
     )
     db.commit()
-    if storage_path:
+
+    if storage_path and not str(storage_path).startswith("supabase://"):
         Path(storage_path).unlink(missing_ok=True)
     return {"status": "deleted"}
 
